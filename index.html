@@ -292,6 +292,53 @@
         }
         .vacancy-btn:hover{background:var(--green-800);}
 
+        /* ================= УЧИТЕЛЯ ================= */
+        .staff-grid{
+            display:grid;
+            grid-template-columns:repeat(auto-fill,minmax(320px,1fr));
+            gap:22px;
+            margin:30px 0 10px;
+        }
+        .staff-card{
+            background:#fff;
+            border-radius:var(--radius);
+            padding:22px;
+            box-shadow:var(--shadow);
+            border:1px solid #edf5f1;
+            border-top:5px solid var(--green-600);
+            transition:.25s;
+        }
+        .staff-card:hover{transform:translateY(-5px);box-shadow:0 16px 34px rgba(15,61,46,.15);}
+        .staff-name{
+            color:var(--green-900);
+            font-size:1.08rem;
+            font-weight:800;
+            margin-bottom:6px;
+        }
+        .staff-role{
+            color:var(--green-700);
+            font-weight:600;
+            font-size:.92rem;
+            margin-bottom:10px;
+        }
+        .staff-details{
+            color:var(--muted);
+            font-size:.9rem;
+            list-style:none;
+            padding:0;
+        }
+        .staff-details li{
+            margin-bottom:4px;
+            padding-left:16px;
+            position:relative;
+        }
+        .staff-details li::before{
+            content:'•';
+            position:absolute;
+            left:0;
+            color:var(--gold);
+        }
+
         /* ================= ВКЛАДКИ ================= */
         .tabs-container{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;margin:34px 0;}
         .tabs-header{display:flex;background:var(--green-50);border-bottom:1px solid #e3f0ea;flex-wrap:wrap;}
@@ -445,6 +492,7 @@
             .hero{padding:70px 18px 80px;}
             .section-title{font-size:1.8rem;}
             .tab-content{padding:22px;}
+            .staff-grid{grid-template-columns:1fr;}
         }
         @media (max-width:480px){
             .hero h2{font-size:1.65rem;}
@@ -524,6 +572,7 @@
                     <div class="dropdown-menu">
                         <a href="#" data-page="history"><i class="fas fa-landmark"></i> История</a>
                         <a href="#" data-page="director"><i class="fas fa-user-tie"></i> Директор</a>
+                        <a href="#" data-page="staff"><i class="fas fa-chalkboard-teacher"></i> Учителя</a>
                         <a href="#" data-page="vacancies"><i class="fas fa-briefcase"></i> Вакансии</a>
                         <a href="#" data-page="documents"><i class="fas fa-file-alt"></i> Документация</a>
                     </div>
@@ -675,12 +724,163 @@
             </div>
             <div class="director-info">
                 <h3>Скворцов Егор Андреевич</h3>
-                <div class="director-position">Директор ЧОУ «Гимназия №35»</div>
+                <div class="director-position">Генеральный директор образовательной организации</div>
                 <p>Основатель гимназии, кандидат педагогических наук. Создатель уникальной образовательной среды с использованием современных технологий.</p>
                 <div class="director-quote">
                     «Наша гимназия — это место, где традиции встречаются с инновациями. Мы активно внедряем цифровые технологии, такие как ЭлЖур, чтобы сделать образование максимально эффективным и прозрачным.»
                 </div>
                 <a href="mailto:director@gymnasium35.ru" class="btn btn-green">Написать директору</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ================= УЧИТЕЛЯ ================= -->
+<section id="page-staff" class="page-section">
+    <div class="container">
+        <h2 class="section-title">Педагогический состав</h2>
+
+        <div class="card-white" style="margin-top:0;">
+            <p style="color:var(--muted);margin-bottom:22px;">
+                В гимназии работают высококвалифицированные педагоги и специалисты административного блока.
+            </p>
+
+            <div class="staff-grid">
+
+                <div class="staff-card">
+                    <div class="staff-name">Скворцов Егор Андреевич</div>
+                    <div class="staff-role">Генеральный директор образовательной организации</div>
+                    <ul class="staff-details">
+                        <li>Учитель русского языка и литературы</li>
+                        <li>Администратор-куратор 8-й параллели классов</li>
+                    </ul>
+                </div>
+
+                <div class="staff-card">
+                    <div class="staff-name">Глебов Степан Леонидович</div>
+                    <div class="staff-role">Главный заместитель директора</div>
+                    <ul class="staff-details">
+                        <li>Учитель ИЗО и музыки</li>
+                    </ul>
+                </div>
+
+                <div class="staff-card">
+                    <div class="staff-name">Рудых Сергей Александрович</div>
+                    <div class="staff-role">Заместитель директора по учебно-воспитательной работе</div>
+                    <ul class="staff-details">
+                        <li>Секретарь образовательной организации</li>
+                        <li>Классный руководитель 7 «Б» класса</li>
+                        <li>Администратор-куратор 4-й параллели классов</li>
+                        <li>Учитель музыки, изобразительного искусства, физической культуры, английского языка</li>
+                    </ul>
+                </div>
+
+                <div class="staff-card">
+                    <div class="staff-name">Морозов Николай Олегович</div>
+                    <div class="staff-role">Заместитель директора по учебно-методической работе</div>
+                    <ul class="staff-details">
+                        <li>Главный делопроизводитель</li>
+                    </ul>
+                </div>
+
+                <div class="staff-card">
+                    <div class="staff-name">Цихончик Кирилл Сергеевич</div>
+                    <div class="staff-role">Заместитель директора по учебно-воспитательной работе</div>
+                    <ul class="staff-details">
+                        <li>Учитель географии</li>
+                    </ul>
+                </div>
+
+                <div class="staff-card">
+                    <div class="staff-name">Журкин Семён Сергеевич</div>
+                    <div class="staff-role">Заместитель директора по безопасности</div>
+                    <ul class="staff-details">
+                        <li>Заместитель диспетчера образовательной организации</li>
+                        <li>Учитель английского языка</li>
+                        <li>Учитель физики</li>
+                    </ul>
+                </div>
+
+                <div class="staff-card">
+                    <div class="staff-name">Генералова Юлия Игоревна</div>
+                    <div class="staff-role">Учитель трудов</div>
+                    <ul class="staff-details">
+                        <li>Диспетчер образовательной организации</li>
+                    </ul>
+                </div>
+
+                <div class="staff-card">
+                    <div class="staff-name">Ерышов Илья Михайлович</div>
+                    <div class="staff-role">Учитель начальных классов</div>
+                    <ul class="staff-details">
+                        <li>Классный руководитель 3 «А» класса</li>
+                    </ul>
+                </div>
+
+                <div class="staff-card">
+                    <div class="staff-name">Заставский Дмитрий Андреевич</div>
+                    <div class="staff-role">Учитель начальных классов</div>
+                    <ul class="staff-details">
+                        <li>Классный руководитель 4 «Г» класса</li>
+                    </ul>
+                </div>
+
+                <div class="staff-card">
+                    <div class="staff-name">Нечаев Дмитрий Кириллович</div>
+                    <div class="staff-role">Администратор образовательной организации</div>
+                </div>
+
+                <div class="staff-card">
+                    <div class="staff-name">Порядин Дмитрий Константинович</div>
+                    <div class="staff-role">Учитель</div>
+                </div>
+
+                <div class="staff-card">
+                    <div class="staff-name">Хряков Артём</div>
+                    <div class="staff-role">Учитель начальных классов</div>
+                    <ul class="staff-details">
+                        <li>Классный руководитель 4 «А» класса</li>
+                    </ul>
+                </div>
+
+                <div class="staff-card">
+                    <div class="staff-name">Чепкасов Марк Николаевич</div>
+                    <div class="staff-role">Администратор-куратор 2-й и 3-й параллелей классов</div>
+                    <ul class="staff-details">
+                        <li>Учитель начальных классов</li>
+                        <li>Классный руководитель 2 «А» класса</li>
+                    </ul>
+                </div>
+
+                <div class="staff-card">
+                    <div class="staff-name">Лялин Илья Александрович</div>
+                    <div class="staff-role">Учитель</div>
+                    <ul class="staff-details">
+                        <li>Учитель химии и литературы</li>
+                    </ul>
+                </div>
+
+                <div class="staff-card">
+                    <div class="staff-name">Никитин Арсений Юрьевич</div>
+                    <div class="staff-role">Учитель начальных классов</div>
+                    <ul class="staff-details">
+                        <li>Классный руководитель 4 «Д» класса</li>
+                    </ul>
+                </div>
+
+                <div class="staff-card">
+                    <div class="staff-name">Пикушин Евгений Юрьевич</div>
+                    <div class="staff-role">Учитель информатики</div>
+                    <ul class="staff-details">
+                        <li>2–4 классы</li>
+                    </ul>
+                </div>
+
+                <div class="staff-card">
+                    <div class="staff-name">Буянков Никита Дмитриевич</div>
+                    <div class="staff-role">Учитель</div>
+                </div>
+
             </div>
         </div>
     </div>
@@ -1045,6 +1245,7 @@
                 <h4>Разделы</h4>
                 <ul>
                     <li><a data-page="director"><i class="fas fa-user-tie"></i> Директор</a></li>
+                    <li><a data-page="staff"><i class="fas fa-chalkboard-teacher"></i> Учителя</a></li>
                     <li><a data-page="vacancies"><i class="fas fa-briefcase"></i> Вакансии</a></li>
                     <li><a data-page="reviews"><i class="fas fa-star"></i> Отзывы</a></li>
                     <li><a data-page="ideas"><i class="fas fa-lightbulb"></i> Идеи</a></li>

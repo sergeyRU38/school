@@ -4,6 +4,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ЧОУ «Гимназия №35» — г. Курск</title>
+
+    <!-- Иконка вкладки браузера -->
+    <link rel="icon" type="image/png" href="logo.png">
+    <link rel="apple-touch-icon" href="logo.png">
+
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         :root{
@@ -60,14 +65,28 @@
         .header-content{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap;}
 
         .logo-container{display:flex;align-items:center;gap:16px;}
+
+        /* Логотип (аватарка) */
         .logo-placeholder{
-            width:78px;height:78px;border-radius:22px;
-            background:#fff;color:var(--green-800);
-            display:flex;align-items:center;justify-content:center;
-            font-size:1.7rem;font-weight:800;letter-spacing:1px;
+            width:78px;
+            height:78px;
+            border-radius:50%;
+            background:#fff;
+            display:flex;
+            align-items:center;
+            justify-content:center;
             border:3px solid var(--gold);
             box-shadow:0 6px 18px rgba(0,0,0,.18);
+            overflow:hidden;
+            flex-shrink:0;
         }
+        .logo-placeholder img{
+            width:100%;
+            height:100%;
+            object-fit:cover;
+            display:block;
+        }
+
         .school-name h1{font-size:1.65rem;line-height:1.15;}
         .school-name p{font-size:.95rem;opacity:.9;}
 
@@ -459,7 +478,9 @@
     <div class="header-main">
         <div class="container header-content">
             <div class="logo-container">
-                <div class="logo-placeholder">Г35</div>
+                <div class="logo-placeholder">
+                    <img src="logo.png" alt="Логотип ДМОО «ЧОУ «Гимназия №35»">
+                </div>
                 <div class="school-name">
                     <h1>ЧОУ «Гимназия №35»</h1>
                     <p>город Курск · Образование высшего качества</p>
@@ -665,7 +686,7 @@
     </div>
 </section>
 
-<!-- ================= ВАКАНСИИ (НОВЫЕ) ================= -->
+<!-- ================= ВАКАНСИИ ================= -->
 <section id="page-vacancies" class="page-section">
     <div class="container">
         <h2 class="section-title">Вакансии</h2>
@@ -942,7 +963,7 @@
     </div>
 </section>
 
-<!-- ================= ДОКУМЕНТАЦИЯ (ОБНОВЛЕНО) ================= -->
+<!-- ================= ДОКУМЕНТАЦИЯ ================= -->
 <section id="page-documents" class="page-section">
     <div class="container">
         <h2 class="section-title">Документация</h2>

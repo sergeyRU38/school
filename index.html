@@ -252,7 +252,7 @@
         .feature-card h3{color:var(--green-900);margin-bottom:12px;font-size:1.2rem;}
         .feature-card p{color:var(--muted);font-size:.95rem;}
 
-        /* ================= НОВОГОДНИЙ БЛОК ================= */
+        /* ================= НОВОГОДНИЙ БЛОК (ТОЛЬКО НА ГЛАВНОЙ) ================= */
         .newyear-block{
             position:relative;
             background:linear-gradient(120deg,var(--green-900),var(--green-700));
@@ -700,6 +700,7 @@
         </div>
     </div>
 
+    <!-- МЕНЮ: как в исходнике -->
     <nav class="nav-main">
         <div class="container nav-container">
             <ul class="main-menu">
@@ -777,8 +778,8 @@
             </div>
         </div>
 
-        <!-- НОВОГОДНИЙ БЛОК -->
-        <div class="newyear-block">
+        <!-- НОВОГОДНИЙ БЛОК — только на главной -->
+        <div class="newyear-block" id="newyearBlock">
             <div class="snow-layer" aria-hidden="true"></div>
             <div class="newyear-inner">
                 <div class="newyear-title" aria-label="С Новым годом!">
@@ -889,9 +890,6 @@
     <div class="container">
         <h2 class="section-title">О гимназии</h2>
         <div class="card-white">
-            <div class="xmas-decor" aria-hidden="true">
-                <span class="deco" style="right:4%;bottom:10%;font-size:34px;opacity:.55;">🍭</span>
-            </div>
             <p>ЧОУ «Гимназия №35» города Курска — частное общеобразовательное учреждение, основанное в 1995 году. С 2020 года гимназия активно внедряет цифровые технологии в образовательный процесс, став пионером в использовании системы АИС «ЭлЖур» в Курской области.</p>
             <p>Мы предлагаем обучение на двух уровнях: начальное общее и основное общее образование. В гимназии работают высококвалифицированные педагоги, используются современные методики преподавания, углублённое изучение английского языка.</p>
         </div>
@@ -1499,17 +1497,7 @@
                 </div>
             </div>
 
-            <div class="footer-section footer-links">
-                <h4>Разделы</h4>
-                <ul>
-                    <li><a data-page="director"><i class="fas fa-user-tie"></i> Директор</a></li>
-                    <li><a data-page="staff"><i class="fas fa-chalkboard-teacher"></i> Учителя</a></li>
-                    <li><a data-page="vacancies"><i class="fas fa-briefcase"></i> Вакансии</a></li>
-                    <li><a data-page="reviews"><i class="fas fa-star"></i> Отзывы</a></li>
-                    <li><a data-page="ideas"><i class="fas fa-lightbulb"></i> Идеи</a></li>
-                    <li><a data-page="documents"><i class="fas fa-file-alt"></i> Документы</a></li>
-                </ul>
-            </div>
+            <!-- Блок "Разделы" убран, чтобы не дублировать меню -->
 
             <div class="footer-section">
                 <h4>Контакты</h4>
@@ -1666,6 +1654,12 @@
             link.classList.remove('active');
             if(link.dataset.page === pageId) link.classList.add('active');
         });
+
+        // Скрываем новогодний блок с шариками, если это не главная
+        const newyear = document.getElementById('newyearBlock');
+        if(newyear){
+            newyear.style.display = (pageId === 'home') ? '' : 'none';
+        }
 
         window.scrollTo({ top: 0, behavior: 'smooth' });
     }

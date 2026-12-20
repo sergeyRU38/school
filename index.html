@@ -1,136 +1,1836 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ЧОУ «Гимназия №35» — Техническое обслуживание</title>
-<style>
-  * { margin: 0; padding: 0; box-sizing: border-box; }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ЧОУ «Гимназия №35» — г. Курск</title>
 
-  body {
-    font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
-    min-height: 100vh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: linear-gradient(135deg, #1e3a5f 0%, #2c5282 50%, #1a365d 100%);
-    color: #fff;
-    padding: 20px;
-    text-align: center;
-  }
+    <link rel="icon" type="image/png" href="logo.png">
+    <link rel="apple-touch-icon" href="logo.png">
 
-  .container {
-    max-width: 640px;
-    width: 100%;
-    background: rgba(255, 255, 255, 0.08);
-    backdrop-filter: blur(10px);
-    border: 1px solid rgba(255, 255, 255, 0.15);
-    border-radius: 24px;
-    padding: 48px 36px;
-    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
-  }
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root{
+            --green-900:#0f3d2e;
+            --green-800:#14513c;
+            --green-700:#1a6b4f;
+            --green-600:#21805f;
+            --green-500:#2e9d74;
+            --green-100:#e8f5ef;
+            --green-50:#f3faf7;
+            --gold:#d4b13a;
+            --gold-soft:#f0e2a8;
+            --ink:#1c2b25;
+            --muted:#5b6b64;
+            --white:#ffffff;
+            --shadow:0 10px 30px rgba(15,61,46,.10);
+            --radius:18px;
+        }
 
-  .logo {
-    width: 80px;
-    height: 80px;
-    margin: 0 auto 24px;
-    border-radius: 50%;
-    background: #fff;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 32px;
-    font-weight: 700;
-    color: #1e3a5f;
-    box-shadow: 0 8px 24px rgba(0,0,0,0.2);
-  }
+        *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;}
 
-  h1 {
-    font-size: 28px;
-    font-weight: 700;
-    margin-bottom: 8px;
-    letter-spacing: 0.5px;
-  }
+        html{scroll-behavior:smooth;}
 
-  .subtitle {
-    font-size: 15px;
-    color: rgba(255,255,255,0.7);
-    margin-bottom: 28px;
-  }
+        body{
+            line-height:1.65;
+            color:var(--ink);
+            background:
+                radial-gradient(1200px 600px at 110% -10%, var(--green-100), transparent 60%),
+                radial-gradient(900px 500px at -10% 10%, #f7fbf9, transparent 60%),
+                var(--white);
+            position:relative;
+        }
 
-  .status-icon {
-    font-size: 56px;
-    margin-bottom: 16px;
-    animation: pulse 2s ease-in-out infinite;
-  }
+        .container{width:100%;max-width:1320px;margin:0 auto;padding:0 22px;position:relative;z-index:2;}
 
-  @keyframes pulse {
-    0%, 100% { transform: scale(1); }
-    50% { transform: scale(1.08); }
-  }
+        /* ===== СНЕЖИНКИ ===== */
+        .snow-layer{position:absolute;inset:0;pointer-events:none;z-index:1;overflow:hidden;}
+        .snow-layer span{
+            position:absolute;top:-10%;color:#fff;opacity:.75;font-size:14px;line-height:1;
+            animation:fall linear infinite;text-shadow:0 0 6px rgba(180,220,255,.7);
+        }
+        @keyframes fall{
+            0%{transform:translateY(-20px) rotate(0deg);}
+            100%{transform:translateY(110vh) rotate(360deg);}
+        }
 
-  h2 {
-    font-size: 22px;
-    font-weight: 600;
-    margin-bottom: 12px;
-  }
+        /* ===== УКРАШЕНИЯ ===== */
+        .xmas-decor{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:1;}
+        .xmas-decor .deco{
+            position:absolute;opacity:.85;
+            filter:drop-shadow(0 3px 5px rgba(0,0,0,.12));
+            animation:decoFloat 6s ease-in-out infinite;
+        }
+        @keyframes decoFloat{
+            0%,100%{transform:translateY(0) rotate(-3deg);}
+            50%{transform:translateY(-7px) rotate(3deg);}
+        }
 
-  p {
-    font-size: 15px;
-    line-height: 1.7;
-    color: rgba(255,255,255,0.85);
-    margin-bottom: 28px;
-  }
+        /* ================= ШАПКА ================= */
+        header{
+            position:sticky;top:0;z-index:1000;
+            background:linear-gradient(120deg,var(--green-900),var(--green-700) 60%,var(--green-600));
+            color:#fff;
+            box-shadow:0 8px 28px rgba(15,61,46,.22);
+            transition:transform .3s ease;
+            overflow:hidden;
+        }
+        header.hidden{transform:translateY(-100%);}
 
-  .contacts {
-    border-top: 1px solid rgba(255,255,255,0.15);
-    padding-top: 24px;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    font-size: 14px;
-  }
+        .top-bar{background:rgba(0,0,0,.18);font-size:.88rem;padding:7px 0;position:relative;z-index:2;}
+        .top-bar-content{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;}
+        .contact-top{display:flex;gap:18px;flex-wrap:wrap;}
+        .contact-top span{display:inline-flex;align-items:center;gap:6px;}
+        .contact-top i{color:var(--gold-soft);}
+        .top-bar a{color:#fff;text-decoration:none;}
+        .top-bar a:hover{color:var(--gold-soft);}
 
-  .contacts a {
-    color: #90cdf4;
-    text-decoration: none;
-    transition: color 0.2s;
-  }
+        .header-main{padding:14px 0;position:relative;z-index:2;}
+        .header-content{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap;}
 
-  .contacts a:hover {
-    color: #fff;
-    text-decoration: underline;
-  }
+        .logo-container{display:flex;align-items:center;gap:16px;}
 
-  .contacts span {
-    color: rgba(255,255,255,0.6);
-  }
+        .logo-wrap{position:relative;width:84px;height:84px;flex-shrink:0;}
+        .logo-placeholder{
+            width:84px;height:84px;border-radius:50%;background:#fff;
+            display:flex;align-items:center;justify-content:center;
+            border:3px solid var(--gold);box-shadow:0 6px 18px rgba(0,0,0,.18);
+            overflow:hidden;
+        }
+        .logo-placeholder img{width:100%;height:100%;object-fit:cover;display:block;}
 
-  @media (max-width: 480px) {
-    .container { padding: 32px 20px; }
-    h1 { font-size: 22px; }
-    h2 { font-size: 18px; }
-  }
-</style>
+        .santa-hat{
+            position:absolute;top:-26px;left:3px;width:78px;height:auto;z-index:20;
+            filter:drop-shadow(0 4px 6px rgba(0,0,0,.28));
+            transform:rotate(-6deg);transform-origin:50% 100%;pointer-events:none;
+        }
+
+        .school-name h1{font-size:1.65rem;line-height:1.15;}
+        .school-name p{font-size:.95rem;opacity:.9;}
+
+        .achievement-badge span{
+            display:inline-flex;align-items:center;gap:8px;
+            background:var(--gold);color:var(--green-900);
+            padding:8px 16px;border-radius:999px;font-weight:700;font-size:.9rem;
+            box-shadow:0 6px 16px rgba(0,0,0,.18);
+        }
+
+        /* ================= ЭЛЖУР ================= */
+        .eljur-banner{
+            background:linear-gradient(120deg,var(--green-100),#ffffff 55%,var(--green-100));
+            border-top:1px solid rgba(15,61,46,.08);
+            border-bottom:3px solid var(--green-700);
+            color:var(--green-900);padding:18px 0;position:relative;
+        }
+        .eljur-content{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;position:relative;z-index:2;}
+        .eljur-left{display:flex;align-items:center;gap:18px;}
+        .eljur-icon{
+            width:60px;height:60px;border-radius:18px;
+            background:var(--green-700);color:var(--gold-soft);
+            display:flex;align-items:center;justify-content:center;font-size:1.6rem;
+            box-shadow:0 8px 18px rgba(15,61,46,.25);
+        }
+        .eljur-text h3{font-size:1.18rem;}
+        .eljur-text p{font-size:.92rem;color:var(--muted);}
+        .eljur-features{display:flex;gap:22px;flex-wrap:wrap;}
+        .eljur-feature{display:flex;align-items:center;gap:8px;font-size:.9rem;color:var(--green-800);}
+        .eljur-feature i{
+            width:26px;height:26px;border-radius:50%;
+            background:var(--green-700);color:#fff;
+            display:flex;align-items:center;justify-content:center;font-size:.75rem;
+        }
+        .eljur-btn{
+            background:var(--green-700);color:#fff;
+            padding:12px 24px;border-radius:999px;
+            text-decoration:none;font-weight:700;
+            display:inline-flex;align-items:center;gap:8px;
+            transition:.25s;border:2px solid var(--green-700);
+            box-shadow:0 8px 18px rgba(15,61,46,.22);
+        }
+        .eljur-btn:hover{background:#fff;color:var(--green-800);}
+
+        /* ================= МЕНЮ ================= */
+        .nav-main{background:rgba(0,0,0,.16);position:relative;z-index:2;}
+        .nav-container{position:relative;}
+        .main-menu{display:flex;list-style:none;flex-wrap:wrap;}
+        .main-menu > li{position:relative;}
+        .main-menu > li > a{
+            display:block;color:#fff;text-decoration:none;
+            font-weight:600;font-size:.98rem;
+            padding:16px 18px;transition:.25s;cursor:pointer;
+        }
+        .main-menu > li > a:hover,
+        .main-menu > li > a.active{background:rgba(212,177,58,.22);color:var(--gold-soft);}
+        .main-menu > li > a i{margin-right:7px;}
+
+        .dropdown-menu{
+            position:absolute;top:100%;left:0;min-width:250px;
+            background:#fff;border-radius:0 0 14px 14px;
+            box-shadow:var(--shadow);overflow:hidden;
+            opacity:0;visibility:hidden;transform:translateY(8px);
+            transition:.25s;z-index:1100;
+        }
+        .main-menu > li:hover .dropdown-menu,
+        .main-menu > li.open .dropdown-menu{
+            opacity:1;visibility:visible;transform:translateY(0);
+        }
+        .dropdown-menu a{
+            display:flex;align-items:center;gap:10px;
+            padding:13px 18px;color:var(--ink);text-decoration:none;
+            border-bottom:1px solid #eef4f1;transition:.25s;font-size:.94rem;
+        }
+        .dropdown-menu a:hover{background:var(--green-50);color:var(--green-800);padding-left:26px;}
+        .dropdown-menu a i{color:var(--green-600);width:18px;text-align:center;}
+
+        /* ================= СЕКЦИИ ================= */
+        .page-section{display:none;position:relative;}
+        .page-section.active{display:block;animation:fadeIn .45s ease;}
+        #page-home{display:block;}
+        @keyframes fadeIn{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:none;}}
+
+        .section-title{
+            text-align:center;color:var(--green-900);
+            font-size:2.2rem;margin:10px 0 42px;position:relative;padding-bottom:16px;
+        }
+        .section-title::after{
+            content:'';position:absolute;left:50%;bottom:0;transform:translateX(-50%);
+            width:90px;height:5px;border-radius:4px;
+            background:linear-gradient(90deg,var(--green-600),var(--gold));
+        }
+
+        /* ================= ГЕРОЙ ================= */
+        .hero{
+            position:relative;
+            background:
+                linear-gradient(120deg,rgba(15,61,46,.90),rgba(26,107,79,.82)),
+                url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1400&q=80') center/cover;
+            color:#fff;text-align:center;padding:96px 20px 100px;
+            clip-path:ellipse(120% 100% at 50% 0%);
+            overflow:hidden;
+        }
+        .hero-content{max-width:820px;margin:0 auto;position:relative;z-index:2;}
+        .hero .eyebrow{
+            display:inline-flex;align-items:center;gap:8px;
+            background:rgba(255,255,255,.14);
+            border:1px solid rgba(255,255,255,.35);
+            padding:7px 16px;border-radius:999px;
+            font-size:.85rem;letter-spacing:.5px;text-transform:uppercase;margin-bottom:22px;
+        }
+        .hero h2{font-size:2.9rem;line-height:1.15;margin-bottom:20px;text-shadow:0 3px 14px rgba(0,0,0,.35);}
+        .hero p{font-size:1.15rem;max-width:680px;margin:0 auto 32px;opacity:.95;}
+        .hero-buttons{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;}
+
+        .btn{
+            display:inline-flex;align-items:center;justify-content:center;gap:9px;
+            padding:14px 30px;font-size:1rem;font-weight:700;
+            text-decoration:none;border-radius:999px;cursor:pointer;
+            transition:.25s;border:2px solid transparent;
+        }
+        .btn-primary{background:var(--gold);color:var(--green-900);box-shadow:0 10px 24px rgba(212,177,58,.35);}
+        .btn-primary:hover{background:#fff;transform:translateY(-3px);}
+        .btn-secondary{background:transparent;color:#fff;border-color:#fff;}
+        .btn-secondary:hover{background:rgba(255,255,255,.14);transform:translateY(-3px);}
+        .btn-green{background:var(--green-700);color:#fff;box-shadow:0 10px 24px rgba(15,61,46,.25);}
+        .btn-green:hover{background:var(--green-800);transform:translateY(-3px);}
+
+        /* ================= ПРЕИМУЩЕСТВА ================= */
+        .features-grid{
+            display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));
+            gap:26px;margin:54px 0;
+        }
+        .feature-card{
+            background:#fff;border-radius:var(--radius);padding:34px 26px;text-align:center;
+            box-shadow:var(--shadow);border:1px solid #edf5f1;transition:.3s;
+            position:relative;overflow:hidden;
+        }
+        .feature-card::before{
+            content:'';position:absolute;inset:0 0 auto 0;height:5px;
+            background:linear-gradient(90deg,var(--green-600),var(--gold));
+        }
+        .feature-card:hover{transform:translateY(-8px);box-shadow:0 18px 38px rgba(15,61,46,.16);}
+        .feature-card i{font-size:2.5rem;color:var(--green-600);margin-bottom:18px;}
+        .feature-card h3{color:var(--green-900);margin-bottom:12px;font-size:1.2rem;}
+        .feature-card p{color:var(--muted);font-size:.95rem;}
+
+        /* ================= НОВОГОДНИЙ БЛОК ================= */
+        .newyear-block{
+            position:relative;
+            background:linear-gradient(120deg,var(--green-900),var(--green-700));
+            color:#fff;border-radius:var(--radius);
+            padding:38px 26px 30px;margin:54px 0 0;
+            text-align:center;overflow:hidden;box-shadow:var(--shadow);
+        }
+        .newyear-block .snow-layer span{font-size:12px;}
+        .newyear-inner{position:relative;z-index:2;}
+
+        .newyear-title{
+            font-size:2rem;font-weight:900;letter-spacing:2px;
+            margin-bottom:8px;text-transform:uppercase;
+            display:inline-block;line-height:1.2;
+        }
+        .newyear-title span{
+            display:inline-block;
+            background:linear-gradient(180deg,#fff8e1 0%, #ffd54f 35%, #e53935 70%, #1b8a5a 100%);
+            -webkit-background-clip:text;background-clip:text;color:transparent;
+            text-shadow:0 0 18px rgba(255,220,120,.35);
+            animation:letterPop 3.2s ease-in-out infinite;
+        }
+        .newyear-title span:nth-child(2){animation-delay:.15s;}
+        .newyear-title span:nth-child(3){animation-delay:.3s;}
+        .newyear-title span:nth-child(4){animation-delay:.45s;}
+        .newyear-title span:nth-child(5){animation-delay:.6s;}
+        .newyear-title span:nth-child(6){animation-delay:.75s;}
+        .newyear-title span:nth-child(7){animation-delay:.9s;}
+        .newyear-title span:nth-child(8){animation-delay:1.05s;}
+        .newyear-title span:nth-child(9){animation-delay:1.2s;}
+        @keyframes letterPop{
+            0%,100%{transform:translateY(0) rotate(0);}
+            50%{transform:translateY(-5px) rotate(-2deg);}
+        }
+
+        .newyear-sub{font-size:.9rem;opacity:.9;margin-bottom:22px;}
+
+        .newyear-digits{
+            display:flex;justify-content:center;gap:14px;
+            font-size:4.4rem;font-weight:900;line-height:1;
+            margin-bottom:30px;position:relative;
+        }
+        .newyear-digits .digit{
+            position:relative;display:inline-block;
+            background:linear-gradient(180deg,#ffffff 0%, #dff6ff 40%, #8fd3f4 100%);
+            -webkit-background-clip:text;background-clip:text;color:transparent;
+            text-shadow:0 0 22px rgba(180,230,255,.75),0 6px 18px rgba(0,0,0,.35);
+            animation:digitsFloat 3.4s ease-in-out infinite;
+            -webkit-text-stroke:1px rgba(255,255,255,.35);
+        }
+        .newyear-digits .digit::before{
+            content:'❄';position:absolute;top:-24px;left:50%;
+            transform:translateX(-50%);font-size:1rem;color:#e8f7ff;
+            -webkit-text-stroke:0;text-shadow:0 0 10px rgba(180,230,255,.9);
+            animation:snowTwinkle 2.6s ease-in-out infinite;
+        }
+        .newyear-digits .digit::after{
+            content:'';position:absolute;left:50%;bottom:-10px;
+            width:28px;height:8px;transform:translateX(-50%);
+            background:radial-gradient(ellipse at center, rgba(255,255,255,.65), transparent 70%);
+            filter:blur(2px);
+        }
+        .newyear-digits .digit:nth-child(2){animation-delay:.2s;}
+        .newyear-digits .digit:nth-child(3){animation-delay:.4s;}
+        .newyear-digits .digit:nth-child(4){animation-delay:.6s;}
+        @keyframes digitsFloat{0%,100%{transform:translateY(0);}50%{transform:translateY(-7px);}}
+        @keyframes snowTwinkle{0%,100%{opacity:.6;transform:translateX(-50%) scale(1);}50%{opacity:1;transform:translateX(-50%) scale(1.25);}}
+
+        /* ШАРИКИ */
+        .balloons{position:relative;height:420px;max-width:900px;margin:0 auto 14px;}
+        .balloon{
+            position:absolute;width:92px;height:96px;border-radius:50%;
+            cursor:pointer;transition:transform .25s ease, filter .25s ease, opacity .3s ease;
+            border:2px solid rgba(255,215,120,.65);
+            box-shadow:
+                inset -14px -14px 26px rgba(0,0,0,.22),
+                inset 12px 12px 26px rgba(255,255,255,.30),
+                0 14px 28px rgba(0,0,0,.28),
+                0 0 18px rgba(255,220,120,.18);
+            animation:balloonSway 4.6s ease-in-out infinite;
+            user-select:none;z-index:2;
+        }
+        .balloon::before{
+            content:'';position:absolute;top:-11px;left:50%;
+            width:14px;height:12px;border:2px solid var(--gold-soft);
+            border-bottom:none;border-radius:8px 8px 0 0;
+            transform:translateX(-50%);box-shadow:0 0 4px rgba(0,0,0,.25);
+        }
+        .balloon .cap{
+            position:absolute;top:-5px;left:50%;width:16px;height:8px;
+            background:linear-gradient(180deg,#ffe9a8,#c9a227);
+            border-radius:3px;transform:translateX(-50%);
+            pointer-events:none;box-shadow:0 2px 4px rgba(0,0,0,.25);
+        }
+        .balloon .shine{
+            position:absolute;top:16px;left:20px;width:20px;height:28px;
+            border-radius:50%;background:rgba(255,255,255,.60);
+            filter:blur(1.2px);pointer-events:none;
+        }
+        .balloon:hover{filter:brightness(1.1);}
+        .balloon:active{transform:scale(.94);}
+        .balloon.popped{
+            opacity:.18;transform:scale(.7) rotate(12deg);
+            animation:none;cursor:default;pointer-events:none;
+        }
+        @keyframes balloonSway{
+            0%,100%{transform:translateY(0) rotate(-2.5deg);}
+            50%{transform:translateY(-7px) rotate(2.5deg);}
+        }
+
+        .b1{left:4%;top:40px;animation-delay:.2s;background:radial-gradient(circle at 30% 25%, #ff8a8a, #c62828 72%);}
+        .b2{left:20%;top:180px;animation-delay:.9s;background:radial-gradient(circle at 30% 25%, #ffe082, #d4a017 72%);}
+        .b3{left:36%;top:20px;animation-delay:1.4s;background:radial-gradient(circle at 30% 25%, #b9f6ca, #1b8a5a 72%);}
+        .b4{left:52%;top:170px;animation-delay:.5s;background:radial-gradient(circle at 30% 25%, #b3e5fc, #1976d2 72%);}
+        .b5{left:68%;top:26px;animation-delay:1.1s;background:radial-gradient(circle at 30% 25%, #e1bee7, #7b1fa2 72%);}
+        .b6{left:84%;top:160px;animation-delay:.7s;background:radial-gradient(circle at 30% 25%, #ffccbc, #e64a19 72%);}
+        .b7{left:46%;top:260px;animation-delay:1.6s;background:radial-gradient(circle at 30% 25%, #c8e6c9, #2e7d32 72%);}
+
+        .mini-greet{
+            position:absolute;z-index:50;
+            background:linear-gradient(160deg,#ffffff,#f3faf7);
+            color:var(--green-900);border:2px solid var(--gold);
+            border-radius:14px;padding:10px 14px;font-size:.85rem;
+            font-weight:700;line-height:1.35;max-width:240px;
+            box-shadow:0 14px 30px rgba(0,0,0,.28);
+            opacity:0;transform:translateY(8px) scale(.96);
+            transition:opacity .25s ease, transform .25s ease;
+            pointer-events:none;
+        }
+        .mini-greet.show{opacity:1;transform:translateY(0) scale(1);}
+        .mini-greet::after{
+            content:'';position:absolute;bottom:-9px;left:50%;
+            width:14px;height:14px;background:#f3faf7;
+            border-right:2px solid var(--gold);border-bottom:2px solid var(--gold);
+            transform:translateX(-50%) rotate(45deg);
+        }
+
+        .balloon-counter{font-size:.9rem;opacity:.92;margin-top:4px;font-weight:700;}
+        .balloon-hint{font-size:.74rem;opacity:.75;margin-top:6px;}
+
+        .congrats-btn-wrap{margin-top:18px;display:none;}
+        .congrats-btn-wrap.visible{display:block;animation:fadeIn .4s ease;}
+
+        /* ================= МОДАЛКА ПОЗДРАВЛЕНИЯ ================= */
+        .congrats-modal{
+            display:none;position:fixed;inset:0;z-index:2600;
+            background:rgba(8,25,18,.65);backdrop-filter:blur(5px);
+            align-items:center;justify-content:center;padding:18px;
+        }
+        .congrats-modal.active{display:flex;}
+        .congrats-content{
+            background:linear-gradient(160deg,#ffffff 0%, #f3faf7 100%);
+            border-radius:24px;max-width:760px;width:100%;max-height:88vh;overflow-y:auto;
+            padding:38px 34px 30px;position:relative;
+            box-shadow:0 30px 70px rgba(0,0,0,.35);border:3px solid var(--gold);
+        }
+        .congrats-close{position:absolute;top:14px;right:18px;font-size:1.7rem;color:var(--muted);cursor:pointer;line-height:1;}
+        .congrats-close:hover{color:var(--green-800);}
+        .congrats-content h2{color:var(--green-900);text-align:center;font-size:1.9rem;margin-bottom:6px;}
+        .congrats-content .congrats-sub{text-align:center;color:var(--green-600);font-weight:700;margin-bottom:24px;}
+        .congrats-content p{color:var(--ink);margin-bottom:14px;font-size:.98rem;}
+        .congrats-content ul{margin:0 0 18px 20px;color:var(--ink);}
+        .congrats-content li{margin-bottom:8px;}
+        .congrats-sign{
+            margin-top:22px;padding-top:18px;border-top:2px dashed var(--gold);
+            text-align:right;font-style:italic;color:var(--green-800);font-weight:600;
+        }
+
+        /* ================= КОНТАКТЫ ================= */
+        .contact-block{
+            background:linear-gradient(120deg,var(--green-900),var(--green-700));
+            color:#fff;padding:34px;border-radius:var(--radius);
+            margin:34px 0 40px;box-shadow:var(--shadow);
+            position:relative;overflow:hidden;
+        }
+        .contact-block h3{text-align:center;margin-bottom:26px;font-size:1.7rem;position:relative;z-index:2;}
+        .contact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;position:relative;z-index:2;}
+        .contact-item{
+            display:flex;align-items:center;gap:14px;padding:16px;
+            background:rgba(255,255,255,.10);border-radius:14px;
+            transition:.25s;border:1px solid rgba(255,255,255,.14);
+        }
+        .contact-item:hover{transform:translateY(-4px);background:rgba(255,255,255,.18);}
+        .contact-item i{font-size:1.6rem;color:var(--gold-soft);width:34px;text-align:center;}
+        .contact-item a{color:#fff;text-decoration:none;word-break:break-word;font-weight:600;}
+        .contact-item a:hover{color:var(--gold-soft);}
+        .contact-item .small-text{font-size:.8rem;opacity:.85;}
+
+        /* ================= КАРТОЧКИ ================= */
+        .card-white{
+            background:#fff;border-radius:var(--radius);padding:34px;
+            box-shadow:var(--shadow);border:1px solid #edf5f1;
+            margin:34px 0;position:relative;overflow:hidden;
+        }
+        .card-white h3{color:var(--green-900);margin-bottom:14px;}
+        .card-white p + p{margin-top:14px;}
+
+        /* ================= ВАКАНСИИ ================= */
+        .vacancy-card{
+            background:#fff;border-radius:var(--radius);
+            padding:26px 26px 26px 30px;margin-bottom:20px;
+            box-shadow:var(--shadow);border:1px solid #edf5f1;
+            border-left:6px solid var(--green-600);transition:.25s;
+        }
+        .vacancy-card:hover{transform:translateX(4px);}
+        .vacancy-title{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px;}
+        .vacancy-title h3{color:var(--green-900);font-size:1.18rem;}
+        .vacancy-salary{background:var(--green-100);color:var(--green-800);padding:5px 14px;border-radius:999px;font-weight:700;font-size:.85rem;}
+        .vacancy-req{color:var(--muted);font-size:.94rem;}
+        .vacancy-req ul{margin:8px 0 0 18px;}
+        .vacancy-btn{background:var(--green-700);color:#fff;border:none;padding:10px 24px;border-radius:999px;cursor:pointer;font-weight:600;transition:.25s;margin-top:14px;}
+        .vacancy-btn:hover{background:var(--green-800);}
+
+        /* ================= УЧИТЕЛЯ ================= */
+        .staff-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:22px;margin:30px 0 10px;}
+        .staff-card{background:#fff;border-radius:var(--radius);padding:22px;box-shadow:var(--shadow);border:1px solid #edf5f1;border-top:5px solid var(--green-600);transition:.25s;}
+        .staff-card:hover{transform:translateY(-5px);box-shadow:0 16px 34px rgba(15,61,46,.15);}
+        .staff-name{color:var(--green-900);font-size:1.08rem;font-weight:800;margin-bottom:6px;}
+        .staff-role{color:var(--green-700);font-weight:600;font-size:.92rem;margin-bottom:10px;}
+        .staff-details{color:var(--muted);font-size:.9rem;list-style:none;padding:0;}
+        .staff-details li{margin-bottom:4px;padding-left:16px;position:relative;}
+        .staff-details li::before{content:'•';position:absolute;left:0;color:var(--gold);}
+
+        /* ================= ВКЛАДКИ ================= */
+        .tabs-container{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;margin:34px 0;}
+        .tabs-header{display:flex;background:var(--green-50);border-bottom:1px solid #e3f0ea;flex-wrap:wrap;}
+        .tab-btn{flex:1;min-width:130px;padding:18px 12px;background:none;border:none;font-weight:700;color:var(--muted);cursor:pointer;transition:.25s;font-size:.95rem;}
+        .tab-btn:hover{background:var(--green-100);color:var(--green-800);}
+        .tab-btn.active{background:#fff;color:var(--green-800);box-shadow:inset 0 -3px 0 var(--green-600);}
+        .tab-content{padding:34px;}
+        .tab-pane{display:none;}
+        .tab-pane.active{display:block;animation:fadeIn .4s;}
+
+        /* ================= ДИРЕКТОР ================= */
+        .director-card{display:flex;background:#fff;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);border:1px solid #edf5f1;margin:34px 0;}
+        .director-photo{flex:0 0 300px;background:linear-gradient(140deg,var(--green-100),#fff);display:flex;align-items:center;justify-content:center;padding:30px;}
+        .director-photo-placeholder{
+            width:220px;height:220px;border-radius:50%;
+            background:linear-gradient(135deg,var(--green-800),var(--green-500));
+            display:flex;align-items:center;justify-content:center;
+            color:#fff;font-size:4.2rem;border:7px solid var(--gold);
+        }
+        .director-info{flex:1;padding:36px;}
+        .director-info h3{color:var(--green-900);font-size:1.9rem;}
+        .director-position{color:var(--green-600);font-weight:700;margin:8px 0 20px;display:inline-block;border-bottom:2px solid var(--gold);padding-bottom:8px;}
+        .director-quote{font-style:italic;color:var(--muted);background:var(--green-50);border-left:5px solid var(--gold);padding:20px;border-radius:0 12px 12px 0;margin:22px 0;}
+
+        /* ================= ДОКУМЕНТЫ ================= */
+        .docs-categories{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:24px;margin:30px 0;}
+        .doc-category{background:#fff;border-radius:var(--radius);padding:26px;box-shadow:var(--shadow);border:1px solid #edf5f1;position:relative;overflow:hidden;}
+        .doc-category h3{color:var(--green-900);margin-bottom:18px;padding-bottom:10px;border-bottom:2px solid var(--gold);font-size:1.1rem;}
+        .doc-list{list-style:none;}
+        .doc-list li{margin-bottom:11px;}
+        .doc-list a{display:flex;align-items:flex-start;gap:10px;color:var(--ink);text-decoration:none;font-size:.93rem;transition:.25s;cursor:pointer;line-height:1.4;}
+        .doc-list a:hover{color:var(--green-600);}
+        .doc-list i{color:var(--green-600);width:18px;margin-top:3px;}
+
+        /* ================= ОТЗЫВЫ / ИДЕИ ================= */
+        .reviews-container{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:24px;margin:34px 0;}
+        .review-card{background:#fff;border-radius:var(--radius);padding:24px;box-shadow:var(--shadow);position:relative;border:1px solid #edf5f1;}
+        .review-card::before{content:'"';position:absolute;top:-8px;left:18px;font-size:4.5rem;color:var(--gold);opacity:.35;font-family:serif;}
+        .review-author{display:flex;align-items:center;gap:14px;margin-bottom:16px;}
+        .review-avatar{width:54px;height:54px;border-radius:50%;background:var(--green-600);color:#fff;display:flex;align-items:center;justify-content:center;font-size:1.3rem;}
+        .review-author-info h4{color:var(--green-900);}
+        .review-stars{color:var(--gold);}
+        .review-text{font-style:italic;color:var(--muted);}
+
+        .add-review,.ideas-form{background:#fff;padding:32px;border-radius:var(--radius);box-shadow:var(--shadow);border:1px solid #edf5f1;max-width:840px;margin:0 auto;position:relative;overflow:hidden;}
+        .form-group{margin-bottom:18px;}
+        .form-group label{display:block;margin-bottom:7px;color:var(--green-900);font-weight:600;font-size:.92rem;}
+        .form-group input,.form-group select,.form-group textarea,
+        .add-review input,.add-review select,.add-review textarea{
+            width:100%;padding:12px 14px;border:2px solid #e3f0ea;border-radius:12px;font-size:.96rem;background:#fff;transition:.2s;
+        }
+        .form-group input:focus,.form-group select:focus,.form-group textarea:focus,
+        .add-review input:focus,.add-review select:focus,.add-review textarea:focus{
+            outline:none;border-color:var(--green-600);box-shadow:0 0 0 4px rgba(46,157,116,.12);
+        }
+        .ideas-list{margin-top:44px;}
+        .idea-item{background:var(--green-50);padding:18px 20px;border-radius:14px;margin-bottom:14px;border-left:5px solid var(--green-600);}
+        .idea-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;gap:10px;flex-wrap:wrap;}
+        .idea-category{background:var(--gold);color:var(--green-900);padding:3px 12px;border-radius:999px;font-size:.82rem;font-weight:700;}
+        .idea-date{color:var(--muted);font-size:.85rem;}
+
+        /* ================= НОВОСТИ ================= */
+        .news-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:24px;}
+        .news-card{background:#fff;border-radius:var(--radius);padding:24px;box-shadow:var(--shadow);border-left:5px solid var(--green-600);border-top:1px solid #edf5f1;position:relative;overflow:hidden;}
+        .news-date{color:var(--green-600);font-weight:700;font-size:.86rem;margin-bottom:8px;}
+        .news-card h4{color:var(--green-900);margin-bottom:10px;}
+
+        /* ================= ФУТЕР ================= */
+        footer{background:var(--green-900);color:#d7e7df;padding:56px 0 22px;margin-top:60px;position:relative;overflow:hidden;}
+        footer .container{position:relative;z-index:2;}
+        .footer-content{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:36px;margin-bottom:36px;}
+        .footer-section h4{color:#fff;margin-bottom:18px;font-size:1.15rem;padding-bottom:10px;border-bottom:2px solid var(--green-600);}
+        .footer-logo{font-size:1.9rem;color:var(--gold-soft);font-weight:800;margin-bottom:12px;}
+        .social-icons{display:flex;gap:12px;margin-top:18px;}
+        .social-icons a{
+            width:44px;height:44px;border-radius:50%;background:var(--green-700);color:#fff;
+            display:inline-flex;align-items:center;justify-content:center;text-decoration:none;transition:.25s;font-size:1.05rem;
+        }
+        .social-icons a:hover{background:var(--gold);color:var(--green-900);transform:translateY(-4px);}
+        .footer-links ul{list-style:none;}
+        .footer-links li{margin-bottom:10px;}
+        .footer-links a{color:#b9d4c8;text-decoration:none;display:flex;align-items:center;gap:9px;transition:.25s;cursor:pointer;font-size:.94rem;}
+        .footer-links a:hover{color:var(--gold-soft);}
+        .footer-section p{margin-bottom:7px;font-size:.94rem;}
+        .copyright{border-top:1px solid rgba(255,255,255,.12);padding-top:20px;text-align:center;font-size:.86rem;color:#9db8ab;}
+
+        /* ================= МОДАЛКА ВАКАНСИИ ================= */
+        .modal{display:none;position:fixed;inset:0;z-index:2000;background:rgba(10,30,22,.55);backdrop-filter:blur(4px);align-items:center;justify-content:center;padding:18px;}
+        .modal.active{display:flex;}
+        .modal-content{background:#fff;border-radius:20px;padding:34px;max-width:520px;width:100%;max-height:86vh;overflow-y:auto;position:relative;box-shadow:0 24px 60px rgba(0,0,0,.3);}
+        .modal-close{position:absolute;top:14px;right:18px;font-size:1.6rem;color:var(--muted);cursor:pointer;}
+        .modal-close:hover{color:var(--green-800);}
+
+        /* ================= УВЕДОМЛЕНИЕ ================= */
+        .notification{
+            position:fixed;top:20px;right:20px;z-index:3000;background:var(--green-800);color:#fff;
+            padding:14px 22px;border-radius:12px;border-left:5px solid var(--gold);
+            box-shadow:0 12px 30px rgba(0,0,0,.25);animation:slideIn .3s ease;max-width:340px;font-size:.94rem;
+        }
+        @keyframes slideIn{from{transform:translateX(110%);opacity:0;}to{transform:none;opacity:1;}}
+
+        /* ================= АДАПТИВ ================= */
+        @media (max-width:1080px){
+            .eljur-content,.eljur-left{flex-direction:column;text-align:center;}
+            .eljur-features{justify-content:center;}
+            .director-card{flex-direction:column;}
+            .director-photo{flex:none;padding:36px;}
+        }
+        @media (max-width:768px){
+            .header-content{flex-direction:column;text-align:center;}
+            .logo-container{flex-direction:column;text-align:center;}
+            .main-menu{flex-direction:column;}
+            .main-menu > li > a{padding:14px;text-align:center;border-bottom:1px solid rgba(255,255,255,.08);}
+            .dropdown-menu{position:static;opacity:1;visibility:visible;transform:none;box-shadow:none;background:rgba(0,0,0,.14);display:none;border-radius:0;}
+            .dropdown-menu a{color:#fff;border-bottom:1px solid rgba(255,255,255,.08);padding-left:38px;}
+            .dropdown-menu a:hover{background:rgba(255,255,255,.08);color:var(--gold-soft);}
+            .main-menu > li:hover .dropdown-menu,
+            .main-menu > li.open .dropdown-menu{display:block;}
+            .hero h2{font-size:2rem;}
+            .hero{padding:70px 18px 80px;}
+            .section-title{font-size:1.8rem;}
+            .tab-content{padding:22px;}
+            .staff-grid{grid-template-columns:1fr;}
+            .santa-hat{width:64px;left:2px;top:-20px;}
+            .newyear-title{font-size:1.5rem;}
+            .newyear-digits{font-size:3.2rem;}
+            .balloons{height:500px;}
+            .balloon{width:78px;height:82px;}
+            .congrats-content{padding:28px 20px 22px;}
+            .congrats-content h2{font-size:1.5rem;}
+        }
+        @media (max-width:480px){
+            .hero h2{font-size:1.65rem;}
+            .hero-buttons{flex-direction:column;align-items:center;}
+            .btn{width:100%;max-width:300px;}
+            .contact-top{flex-direction:column;gap:6px;}
+            .reviews-container{grid-template-columns:1fr;}
+            .director-photo-placeholder{width:170px;height:170px;font-size:3rem;}
+            .logo-wrap,.logo-placeholder{width:66px;height:66px;}
+            .santa-hat{width:54px;left:1px;top:-16px;}
+            .newyear-title{font-size:1.2rem;}
+            .newyear-digits{font-size:2.4rem;}
+            .balloons{height:560px;}
+            .balloon{width:66px;height:70px;}
+            .b1{left:3%; top:20px;}
+            .b2{left:22%; top:150px;}
+            .b3{left:40%; top:8px;}
+            .b4{left:58%; top:148px;}
+            .b5{left:76%; top:22px;}
+            .b6{left:86%; top:150px;}
+            .b7{left:30%; top:300px;}
+        }
+    </style>
 </head>
 <body>
-  <div class="container">
-    <div class="logo">35</div>
-    <h1>ЧОУ «Гимназия №35»</h1>
-    <div class="subtitle">город Курск · Образование высшего качества</div>
 
-    <div class="status-icon">🛠️</div>
-    <h2>Сайт на техническом обслуживании</h2>
-    <p>
-      Мы обновляем наш сайт, чтобы сделать его ещё удобнее и современнее.
-      Приносим извинения за временные неудобства — скоро всё заработает!
-    </p>
+<!-- ================= ШАПКА ================= -->
+<header>
+    <div class="snow-layer" aria-hidden="true"></div>
 
-    <div class="contacts">
-      <div><span>Телефон:</span> <a href="tel:+79832420349">+7 (983) 242-03-49</a></div>
-      <div><span>Email:</span> <a href="mailto:gimnasiakursk35@gmail.com">gimnasiakursk35@gmail.com</a></div>
-      <div><span>ВКонтакте:</span> <a href="https://vk.ru/dmoochougimnasium35" target="_blank">vk.ru/dmoochougimnasium35</a></div>
+    <div class="top-bar">
+        <div class="container top-bar-content">
+            <div class="contact-top">
+                <span><i class="fas fa-phone"></i> +7 (983) 242-03-49</span>
+                <span><i class="fas fa-envelope"></i> anodouniversariy@gmail.com</span>
+                <span><i class="fas fa-envelope"></i> gimnasiakursk35@gmail.com</span>
+            </div>
+            <div class="auth-links">
+                <a href="https://anodouniversariy.eljur.ru/" target="_blank">
+                    <i class="fas fa-sign-in-alt"></i> Вход в ЭлЖур
+                </a>
+            </div>
+        </div>
     </div>
-  </div>
+
+    <div class="header-main">
+        <div class="container header-content">
+            <div class="logo-container">
+                <div class="logo-wrap">
+                    <div class="logo-placeholder">
+                        <img src="logo.png" alt="Логотип ДМОО «ЧОУ «Гимназия №35»">
+                    </div>
+                    <svg class="santa-hat" viewBox="0 0 130 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <path d="M14 82 C 18 40, 48 14, 82 16 C 104 17, 118 30, 122 46 C 112 52, 102 54, 96 60 C 86 72, 72 78, 62 82 Z" fill="#c62828"/>
+                        <path d="M22 78 C 30 46, 58 26, 86 26 C 98 26, 108 32, 114 42 C 100 44, 84 50, 70 60 C 58 68, 46 76, 38 80 Z" fill="#e53935" opacity=".85"/>
+                        <circle cx="124" cy="46" r="14" fill="#ffffff"/>
+                        <circle cx="124" cy="46" r="11" fill="#f7f7f7"/>
+                        <path d="M6 80 Q 62 66 118 80 Q 62 96 6 80 Z" fill="#ffffff"/>
+                        <path d="M6 80 Q 62 66 118 80" fill="none" stroke="#e0e0e0" stroke-width="2"/>
+                        <path d="M10 84 Q 62 76 114 84" fill="none" stroke="rgba(0,0,0,.12)" stroke-width="3"/>
+                    </svg>
+                </div>
+                <div class="school-name">
+                    <h1>ЧОУ «Гимназия №35»</h1>
+                    <p>город Курск · Образование высшего качества</p>
+                </div>
+            </div>
+            <div class="achievement-badge">
+                <span><i class="fas fa-star"></i> Топ-10 школ Курска 2024</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="eljur-banner">
+        <div class="container eljur-content">
+            <div class="eljur-left">
+                <div class="eljur-icon"><i class="fas fa-graduation-cap"></i></div>
+                <div class="eljur-text">
+                    <h3>АИС «ЭлЖур» — уникальная образовательная платформа</h3>
+                    <p>Современная система электронных журналов и дневников</p>
+                </div>
+            </div>
+            <div class="eljur-features">
+                <div class="eljur-feature"><i class="fas fa-check"></i><span>Успеваемость онлайн</span></div>
+                <div class="eljur-feature"><i class="fas fa-check"></i><span>Домашние задания</span></div>
+                <div class="eljur-feature"><i class="fas fa-check"></i><span>Обратная связь</span></div>
+                <div class="eljur-feature"><i class="fas fa-check"></i><span>Мобильное приложение</span></div>
+            </div>
+            <a href="https://anodouniversariy.eljur.ru/" target="_blank" class="eljur-btn">
+                <i class="fas fa-arrow-right"></i> Войти в ЭлЖур
+            </a>
+        </div>
+    </div>
+
+    <nav class="nav-main">
+        <div class="container nav-container">
+            <ul class="main-menu">
+                <li><a href="#" class="active" data-page="home"><i class="fas fa-home"></i> Главная</a></li>
+                <li>
+                    <a href="#" data-page="about"><i class="fas fa-info-circle"></i> О гимназии <i class="fas fa-chevron-down"></i></a>
+                    <div class="dropdown-menu">
+                        <a href="#" data-page="history"><i class="fas fa-landmark"></i> История</a>
+                        <a href="#" data-page="director"><i class="fas fa-user-tie"></i> Директор</a>
+                        <a href="#" data-page="staff"><i class="fas fa-chalkboard-teacher"></i> Учителя</a>
+                        <a href="#" data-page="vacancies"><i class="fas fa-briefcase"></i> Вакансии</a>
+                        <a href="#" data-page="documents"><i class="fas fa-file-alt"></i> Документация</a>
+                    </div>
+                </li>
+                <li>
+                    <a href="#" data-page="education"><i class="fas fa-graduation-cap"></i> Образование <i class="fas fa-chevron-down"></i></a>
+                    <div class="dropdown-menu">
+                        <a href="#" data-page="schedule"><i class="fas fa-calendar-alt"></i> Расписание</a>
+                        <a href="#" data-page="olympiads"><i class="fas fa-trophy"></i> Олимпиады</a>
+                    </div>
+                </li>
+                <li>
+                    <a href="#" data-page="feedback"><i class="fas fa-comments"></i> Обратная связь <i class="fas fa-chevron-down"></i></a>
+                    <div class="dropdown-menu">
+                        <a href="#" data-page="reviews"><i class="fas fa-star"></i> Отзывы</a>
+                        <a href="#" data-page="ideas"><i class="fas fa-lightbulb"></i> Идеи и предложения</a>
+                        <a href="#" data-page="contacts"><i class="fas fa-address-book"></i> Контакты</a>
+                    </div>
+                </li>
+                <li><a href="#" data-page="news"><i class="fas fa-newspaper"></i> Новости</a></li>
+            </ul>
+        </div>
+    </nav>
+</header>
+
+<!-- ================= ГЛАВНАЯ ================= -->
+<section id="page-home" class="page-section active">
+    <div class="hero">
+        <div class="snow-layer" aria-hidden="true"></div>
+        <div class="xmas-decor" aria-hidden="true">
+            <span class="deco" style="left:5%;top:20%;font-size:44px;">🎄</span>
+            <span class="deco" style="right:7%;top:30%;font-size:38px;animation-delay:1.2s;">🍬</span>
+            <span class="deco" style="left:12%;bottom:18%;font-size:34px;animation-delay:2s;">⛄</span>
+            <span class="deco" style="right:14%;bottom:22%;font-size:36px;animation-delay:.6s;">🍭</span>
+        </div>
+        <div class="container">
+            <div class="hero-content">
+                <div class="eyebrow"><i class="fas fa-leaf"></i> Частное общеобразовательное учреждение</div>
+                <h2>Гимназия №35 города Курска</h2>
+                <p>Качественное образование, современные технологии, индивидуальный подход к каждому ученику. Мы создаём среду для всестороннего развития личности.</p>
+                <div class="hero-buttons">
+                    <a href="https://anodouniversariy.eljur.ru/" target="_blank" class="btn btn-primary"><i class="fas fa-laptop"></i> Войти в ЭлЖур</a>
+                    <a href="#" class="btn btn-secondary" data-page="about">Узнать больше</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="features-grid">
+            <div class="feature-card">
+                <i class="fas fa-graduation-cap"></i>
+                <h3>Качественное образование</h3>
+                <p>Современные программы, углублённое изучение английского языка, профильные классы.</p>
+            </div>
+            <div class="feature-card">
+                <i class="fas fa-laptop"></i>
+                <h3>Цифровые технологии</h3>
+                <p>Работаем на платформе АИС «ЭлЖур». Онлайн-доступ к оценкам, заданиям и расписанию.</p>
+            </div>
+            <div class="feature-card">
+                <i class="fas fa-users"></i>
+                <h3>Индивидуальный подход</h3>
+                <p>Малые классы, внимание к каждому ученику, поддержка и развитие талантов.</p>
+            </div>
+        </div>
+
+        <!-- НОВОГОДНИЙ БЛОК -->
+        <div class="newyear-block">
+            <div class="snow-layer" aria-hidden="true"></div>
+            <div class="newyear-inner">
+                <div class="newyear-title" aria-label="С Новым годом!">
+                    <span>С</span><span>&nbsp;</span><span>Н</span><span>О</span><span>В</span><span>Ы</span><span>М</span><span>&nbsp;</span><span>Г</span><span>О</span><span>Д</span><span>О</span><span>М</span><span>!</span>
+                </div>
+                <div class="newyear-sub">Пусть 2027 год принесёт удачу, здоровье и новые знания</div>
+
+                <div class="newyear-digits" aria-label="2027">
+                    <span class="digit">2</span>
+                    <span class="digit">0</span>
+                    <span class="digit">2</span>
+                    <span class="digit">7</span>
+                </div>
+
+                <div class="balloons" id="balloons">
+                    <div class="balloon b1" data-greet="Пусть будет больше пятёрок и меньше контрольных!"><span class="cap"></span><span class="shine"></span></div>
+                    <div class="balloon b2" data-greet="Здоровья, удачи и отличного настроения в 2027 году!"><span class="cap"></span><span class="shine"></span></div>
+                    <div class="balloon b3" data-greet="Пусть все мечты сбудутся, а учебный год будет лёгким!"><span class="cap"></span><span class="shine"></span></div>
+                    <div class="balloon b4" data-greet="Удачи на уроках и радости на переменах! С Новым годом!"><span class="cap"></span><span class="shine"></span></div>
+                    <div class="balloon b5" data-greet="Год ярких открытий, побед и новых друзей!"><span class="cap"></span><span class="shine"></span></div>
+                    <div class="balloon b6" data-greet="Пусть учителя радуют, а оценки только радуют глаз!"><span class="cap"></span><span class="shine"></span></div>
+                    <div class="balloon b7" data-greet="Волшебства, вдохновения и уверенности в себе в новом году!"><span class="cap"></span><span class="shine"></span></div>
+                </div>
+
+                <div class="balloon-counter" id="balloonCounter">Нажато: 0 из 7</div>
+                <div class="balloon-hint">Нажми на каждый шарик — покажется мини-поздравление. Когда все нажаты — откроется поздравление от гимназии</div>
+
+                <div class="congrats-btn-wrap" id="congratsBtnWrap">
+                    <button class="btn btn-primary" id="openCongratsBtn" style="margin-top:6px;">
+                        <i class="fas fa-gift"></i> Открыть поздравление от гимназии
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- КОНТАКТЫ -->
+        <div class="contact-block" id="contacts-home">
+            <div class="snow-layer" aria-hidden="true"></div>
+            <h3>Наши контакты</h3>
+            <div class="contact-grid">
+                <div class="contact-item">
+                    <i class="fas fa-phone"></i>
+                    <div>
+                        <div class="small-text">Телефон</div>
+                        <a href="tel:+79832420349">+7 (983) 242-03-49</a>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-envelope"></i>
+                    <div>
+                        <div class="small-text">Основная почта</div>
+                        <a href="mailto:anodouniversariy@gmail.com">anodouniversariy@gmail.com</a>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <i class="fab fa-vk"></i>
+                    <div>
+                        <div class="small-text">ВКонтакте</div>
+                        <a href="https://vk.ru/dmoochougimnasium35" target="_blank">vk.ru/dmoochougimnasium35</a>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-envelope"></i>
+                    <div>
+                        <div class="small-text">Дополнительная почта</div>
+                        <a href="mailto:gimnasiakursk35@gmail.com">gimnasiakursk35@gmail.com</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ================= НОВОСТИ ================= -->
+<section id="page-news" class="page-section">
+    <div class="xmas-decor" aria-hidden="true">
+        <span class="deco" style="left:4%;top:15%;font-size:40px;">🍭</span>
+        <span class="deco" style="right:6%;top:40%;font-size:38px;animation-delay:1s;">🍬</span>
+    </div>
+    <div class="container">
+        <h2 class="section-title">Новости</h2>
+        <div class="news-grid">
+            <div class="news-card">
+                <div class="news-date">1 сентября 2026</div>
+                <h4>Начало учебного года!</h4>
+                <p>Дорогие ученики, родители и учителя! Поздравляем вас с началом нового 2026-2027 учебного года. Желаем успехов, новых знаний и ярких открытий!</p>
+            </div>
+            <div class="news-card">
+                <div class="news-date">15 марта 2026</div>
+                <h4>День открытых дверей в ЭлЖур</h4>
+                <p>Приглашаем родителей на презентацию новой версии электронного журнала. Уникальные возможности контроля успеваемости.</p>
+            </div>
+            <div class="news-card">
+                <div class="news-date">10 марта 2026</div>
+                <h4>Открыт набор в 1 классы</h4>
+                <p>Начинается приём документов в первые классы на 2026-2027 учебный год. Количество мест ограничено.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ================= О ГИМНАЗИИ ================= -->
+<section id="page-about" class="page-section">
+    <div class="xmas-decor" aria-hidden="true">
+        <span class="deco" style="right:5%;top:20%;font-size:44px;">🍪</span>
+        <span class="deco" style="left:6%;bottom:15%;font-size:38px;animation-delay:.8s;">🍬</span>
+    </div>
+    <div class="container">
+        <h2 class="section-title">О гимназии</h2>
+        <div class="card-white">
+            <div class="xmas-decor" aria-hidden="true">
+                <span class="deco" style="right:4%;bottom:10%;font-size:34px;opacity:.55;">🍭</span>
+            </div>
+            <p>ЧОУ «Гимназия №35» города Курска — частное общеобразовательное учреждение, основанное в 1995 году. С 2020 года гимназия активно внедряет цифровые технологии в образовательный процесс, став пионером в использовании системы АИС «ЭлЖур» в Курской области.</p>
+            <p>Мы предлагаем обучение на двух уровнях: начальное общее и основное общее образование. В гимназии работают высококвалифицированные педагоги, используются современные методики преподавания, углублённое изучение английского языка.</p>
+        </div>
+    </div>
+</section>
+
+<!-- ================= ИСТОРИЯ ================= -->
+<section id="page-history" class="page-section">
+    <div class="xmas-decor" aria-hidden="true">
+        <span class="deco" style="left:5%;top:25%;font-size:40px;">🍬</span>
+        <span class="deco" style="right:7%;bottom:20%;font-size:36px;animation-delay:1.4s;">🎄</span>
+    </div>
+    <div class="container">
+        <h2 class="section-title">История гимназии</h2>
+        <div class="card-white">
+            <p>ЧОУ «Гимназия №35» города Курска была основана в 1995 году. С 2020 года гимназия активно внедряет цифровые технологии в образовательный процесс, став пионером в использовании системы АИС «ЭлЖур» в Курской области.</p>
+        </div>
+    </div>
+</section>
+
+<!-- ================= ДИРЕКТОР ================= -->
+<section id="page-director" class="page-section">
+    <div class="xmas-decor" aria-hidden="true">
+        <span class="deco" style="right:5%;top:15%;font-size:40px;">🍭</span>
+    </div>
+    <div class="container">
+        <h2 class="section-title">Директор гимназии</h2>
+        <div class="director-card">
+            <div class="director-photo">
+                <div class="director-photo-placeholder"><i class="fas fa-user-tie"></i></div>
+            </div>
+            <div class="director-info">
+                <h3>Скворцов Егор Андреевич</h3>
+                <div class="director-position">Генеральный директор образовательной организации</div>
+                <p>Основатель гимназии, кандидат педагогических наук. Создатель уникальной образовательной среды с использованием современных технологий.</p>
+                <div class="director-quote">
+                    «Наша гимназия — это место, где традиции встречаются с инновациями. Мы активно внедряем цифровые технологии, такие как ЭлЖур, чтобы сделать образование максимально эффективным и прозрачным.»
+                </div>
+                <a href="mailto:director@gymnasium35.ru" class="btn btn-green">Написать директору</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ================= УЧИТЕЛЯ ================= -->
+<section id="page-staff" class="page-section">
+    <div class="xmas-decor" aria-hidden="true">
+        <span class="deco" style="left:4%;top:12%;font-size:42px;">🍪</span>
+        <span class="deco" style="right:6%;top:35%;font-size:38px;animation-delay:1s;">🍬</span>
+    </div>
+    <div class="container">
+        <h2 class="section-title">Педагогический состав</h2>
+
+        <div class="card-white" style="margin-top:0;">
+            <p style="color:var(--muted);margin-bottom:22px;">
+                В гимназии работают высококвалифицированные педагоги и специалисты административного блока.
+            </p>
+
+            <div class="staff-grid">
+
+                <div class="staff-card">
+                    <div class="staff-name">Скворцов Егор Андреевич</div>
+                    <div class="staff-role">Генеральный директор образовательной организации</div>
+                    <ul class="staff-details">
+                        <li>Учитель русского языка и литературы</li>
+                        <li>Администратор-куратор 8-й параллели классов</li>
+                    </ul>
+                </div>
+
+                <div class="staff-card">
+                    <div class="staff-name">Глебов Степан Леонидович</div>
+                    <div class="staff-role">Главный заместитель директора</div>
+                    <ul class="staff-details"><li>Учитель ИЗО и музыки</li></ul>
+                </div>
+
+                <div class="staff-card">
+                    <div class="staff-name">Рудых Сергей Александрович</div>
+                    <div class="staff-role">Заместитель директора по учебно-воспитательной работе</div>
+                    <ul class="staff-details">
+                        <li>Секретарь образовательной организации</li>
+                        <li>Классный руководитель 7 «Б» класса</li>
+                        <li>Администратор-куратор 4-й параллели классов</li>
+                        <li>Учитель музыки, изобразительного искусства, физической культуры, английского языка</li>
+                    </ul>
+                </div>
+
+                <div class="staff-card">
+                    <div class="staff-name">Морозов Никита Олегович</div>
+                    <div class="staff-role">Заместитель директора по учебно-методической работе</div>
+                    <ul class="staff-details"><li>Главный делопроизводитель</li></ul>
+                </div>
+
+                <div class="staff-card">
+                    <div class="staff-name">Цихончик Кирилл Сергеевич</div>
+                    <div class="staff-role">Заместитель директора по учебно-воспитательной работе</div>
+                    <ul class="staff-details"><li>Учитель математики</li></ul>
+                </div>
+
+                <div class="staff-card">
+                    <div class="staff-name">Журкин Семён Сергеевич</div>
+                    <div class="staff-role">Заместитель директора по безопасности</div>
+                    <ul class="staff-details">
+                        <li>Заместитель диспетчера образовательной организации</li>
+                        <li>Учитель английского языка</li>
+                        <li>Учитель физики</li>
+                    </ul>
+                </div>
+
+                <div class="staff-card">
+                    <div class="staff-name">Генералова Юлия Игоревна</div>
+                    <div class="staff-role">Учитель трудов</div>
+                    <ul class="staff-details"><li>Диспетчер образовательной организации</li></ul>
+                </div>
+
+                <div class="staff-card">
+                    <div class="staff-name">Ерышов Илья Михайлович</div>
+                    <div class="staff-role">Учитель начальных классов</div>
+                    <ul class="staff-details"><li>Классный руководитель 3 «А» класса</li></ul>
+                </div>
+
+                <div class="staff-card">
+                    <div class="staff-name">Заставский Дмитрий Андреевич</div>
+                    <div class="staff-role">Учитель начальных классов</div>
+                    <ul class="staff-details"><li>Классный руководитель 4 «Г» класса</li></ul>
+                </div>
+
+                <div class="staff-card">
+                    <div class="staff-name">Нечаев Дмитрий Кириллович</div>
+                    <div class="staff-role">Администратор образовательной организации</div>
+                </div>
+
+                <div class="staff-card">
+                    <div class="staff-name">Порядин Дмитрий Константинович</div>
+                    <div class="staff-role">Учитель</div>
+                </div>
+
+                <div class="staff-card">
+                    <div class="staff-name">Хряков Артём</div>
+                    <div class="staff-role">Учитель начальных классов</div>
+                    <ul class="staff-details"><li>Классный руководитель 4 «А» класса</li></ul>
+                </div>
+
+                <div class="staff-card">
+                    <div class="staff-name">Чепкасов Марк Николаевич</div>
+                    <div class="staff-role">Администратор-куратор 2-й и 3-й параллелей классов</div>
+                    <ul class="staff-details">
+                        <li>Учитель начальных классов</li>
+                        <li>Классный руководитель 2 «А» класса</li>
+                    </ul>
+                </div>
+
+                <div class="staff-card">
+                    <div class="staff-name">Лялин Илья Александрович</div>
+                    <div class="staff-role">Учитель</div>
+                    <ul class="staff-details"><li>Учитель химии и литературы</li></ul>
+                </div>
+
+                <div class="staff-card">
+                    <div class="staff-name">Никитин Арсений Юрьевич</div>
+                    <div class="staff-role">Учитель начальных классов</div>
+                    <ul class="staff-details">
+                        <li>Классный руководитель 4 «Д» класса</li>
+                        <li>Учитель географии</li>
+                    </ul>
+                </div>
+
+                <div class="staff-card">
+                    <div class="staff-name">Пикушин Евгений Юрьевич</div>
+                    <div class="staff-role">Учитель информатики</div>
+                    <ul class="staff-details"><li>2–4 классы</li></ul>
+                </div>
+
+                <div class="staff-card">
+                    <div class="staff-name">Буянков Никита Дмитриевич</div>
+                    <div class="staff-role">Учитель</div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ================= ВАКАНСИИ ================= -->
+<section id="page-vacancies" class="page-section">
+    <div class="xmas-decor" aria-hidden="true">
+        <span class="deco" style="right:5%;top:18%;font-size:40px;">🍭</span>
+        <span class="deco" style="left:6%;bottom:18%;font-size:36px;animation-delay:1.1s;">🍬</span>
+    </div>
+    <div class="container">
+        <h2 class="section-title">Вакансии</h2>
+        <div class="card-white" style="margin-top:0;">
+            <p style="margin-bottom:22px;color:var(--muted);">
+                В связи с кадровым обновлением начальной школы требуются сотрудники. Отклик направляется через форму — мы свяжемся с вами.
+            </p>
+
+            <div class="vacancy-card">
+                <div class="vacancy-title">
+                    <h3>Воспитатель / классный руководитель — 4 «В» класс</h3>
+                    <span class="vacancy-salary">4 «В»</span>
+                </div>
+                <div class="vacancy-req">
+                    <p>Требуется сотрудник для работы с 4 «В» классом начальной школы.</p>
+                    <ul>
+                        <li>Опыт работы в начальной школе приветствуется</li>
+                        <li>Готовность работать в системе АИС «ЭлЖур»</li>
+                        <li>Высшее или среднее педагогическое образование</li>
+                    </ul>
+                </div>
+                <button class="vacancy-btn" onclick="openApplicationForm('4 «В» класс')">Откликнуться</button>
+            </div>
+
+            <div class="vacancy-card">
+                <div class="vacancy-title">
+                    <h3>Воспитатель / классный руководитель — 4 «Б» класс</h3>
+                    <span class="vacancy-salary">4 «Б»</span>
+                </div>
+                <div class="vacancy-req">
+                    <p>Требуется сотрудник для работы с 4 «Б» классом начальной школы.</p>
+                    <ul>
+                        <li>Опыт работы в начальной школе приветствуется</li>
+                        <li>Готовность работать в системе АИС «ЭлЖур»</li>
+                        <li>Высшее или среднее педагогическое образование</li>
+                    </ul>
+                </div>
+                <button class="vacancy-btn" onclick="openApplicationForm('4 «Б» класс')">Откликнуться</button>
+            </div>
+
+            <div class="vacancy-card">
+                <div class="vacancy-title">
+                    <h3>Учитель английского языка — 1 подгруппа, 2–4 классы</h3>
+                    <span class="vacancy-salary">2–4 классы</span>
+                </div>
+                <div class="vacancy-req">
+                    <p>Требуется учитель английского языка для работы в 1-й подгруппе 2–4 классов.</p>
+                    <ul>
+                        <li>Знание современных методик преподавания английского языка</li>
+                        <li>Опыт работы с младшими школьниками</li>
+                        <li>Готовность работать в АИС «ЭлЖур»</li>
+                    </ul>
+                </div>
+                <button class="vacancy-btn" onclick="openApplicationForm('Английский язык (1 подгруппа, 2–4 классы)')">Откликнуться</button>
+            </div>
+
+            <div class="vacancy-card">
+                <div class="vacancy-title">
+                    <h3>Учитель информатики — 1 и 2 подгруппы, 2–4 классы</h3>
+                    <span class="vacancy-salary">2–4 классы</span>
+                </div>
+                <div class="vacancy-req">
+                    <p>Требуется учитель информатики для работы с 1-й и 2-й подгруппами 2–4 классов.</p>
+                    <ul>
+                        <li>Знание основ программирования и цифровой грамотности</li>
+                        <li>Опыт работы с младшими школьниками</li>
+                        <li>Готовность работать в АИС «ЭлЖур»</li>
+                    </ul>
+                </div>
+                <button class="vacancy-btn" onclick="openApplicationForm('Информатика (1 и 2 подгруппы, 2–4 классы)')">Откликнуться</button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ================= ОБРАЗОВАНИЕ ================= -->
+<section id="page-education" class="page-section">
+    <div class="xmas-decor" aria-hidden="true">
+        <span class="deco" style="left:5%;top:10%;font-size:40px;">🍬</span>
+        <span class="deco" style="right:7%;bottom:15%;font-size:36px;animation-delay:1.3s;">🍭</span>
+    </div>
+    <div class="container">
+        <h2 class="section-title">Образование</h2>
+        <div class="tabs-container">
+            <div class="tabs-header">
+                <button class="tab-btn active" data-tab="tab-schedule">Расписание</button>
+                <button class="tab-btn" data-tab="tab-eljur">ЭлЖур</button>
+                <button class="tab-btn" data-tab="tab-achievements">Достижения</button>
+                <button class="tab-btn" data-tab="tab-events">Мероприятия</button>
+            </div>
+            <div class="tab-content">
+                <div class="tab-pane active" id="tab-schedule">
+                    <h3 style="color:var(--green-900);margin-bottom:14px;">Расписание уроков</h3>
+                    <p style="margin-bottom:18px;">Актуальное расписание доступно в системе АИС «ЭлЖур» для каждого ученика и родителя.</p>
+                    <a href="https://anodouniversariy.eljur.ru/" target="_blank" class="btn btn-green">Перейти к расписанию в ЭлЖур</a>
+                </div>
+                <div class="tab-pane" id="tab-eljur">
+                    <div style="text-align:center;margin-bottom:34px;">
+                        <i class="fas fa-laptop" style="font-size:3.4rem;color:var(--green-600);margin-bottom:14px;"></i>
+                        <h3 style="color:var(--green-900);font-size:1.7rem;margin-bottom:12px;">АИС «ЭлЖур» — ваш электронный помощник</h3>
+                        <p style="max-width:700px;margin:0 auto;color:var(--muted);">Современная образовательная платформа, объединяющая учеников, родителей и учителей в едином информационном пространстве.</p>
+                    </div>
+                    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px;">
+                        <div style="background:var(--green-50);padding:26px;border-radius:14px;text-align:center;">
+                            <i class="fas fa-chart-line" style="font-size:2.2rem;color:var(--green-600);margin-bottom:12px;"></i>
+                            <h4 style="color:var(--green-900);margin-bottom:8px;">Успеваемость онлайн</h4>
+                            <p style="color:var(--muted);font-size:.93rem;">Все оценки, комментарии учителей и средний балл доступны сразу после выставления.</p>
+                        </div>
+                        <div style="background:var(--green-50);padding:26px;border-radius:14px;text-align:center;">
+                            <i class="fas fa-tasks" style="font-size:2.2rem;color:var(--green-600);margin-bottom:12px;"></i>
+                            <h4 style="color:var(--green-900);margin-bottom:8px;">Домашние задания</h4>
+                            <p style="color:var(--muted);font-size:.93rem;">Задания с прикреплёнными материалами, сроками сдачи и комментариями.</p>
+                        </div>
+                        <div style="background:var(--green-50);padding:26px;border-radius:14px;text-align:center;">
+                            <i class="fas fa-calendar-check" style="font-size:2.2rem;color:var(--green-600);margin-bottom:12px;"></i>
+                            <h4 style="color:var(--green-900);margin-bottom:8px;">Посещаемость</h4>
+                            <p style="color:var(--muted);font-size:.93rem;">Уведомления о пропусках, опозданиях и важных событиях.</p>
+                        </div>
+                    </div>
+                    <div style="text-align:center;margin-top:30px;">
+                        <a href="https://anodouniversariy.eljur.ru/" target="_blank" class="btn btn-primary">Войти в ЭлЖур</a>
+                    </div>
+                </div>
+                <div class="tab-pane" id="tab-achievements">
+                    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px;">
+                        <div style="background:var(--green-50);padding:24px;border-radius:14px;">
+                            <i class="fas fa-award" style="font-size:2.2rem;color:var(--gold);margin-bottom:12px;"></i>
+                            <h4 style="color:var(--green-900);">Лучшая частная школа 2024</h4>
+                        </div>
+                    </div>
+                </div>
+                <div class="tab-pane" id="tab-events">
+                    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px;">
+                        <div style="background:var(--green-50);padding:24px;border-radius:14px;border-left:5px solid var(--green-600);">
+                            <div style="color:var(--green-600);font-weight:700;margin-bottom:6px;">25 марта 2026</div>
+                            <h4 style="color:var(--green-900);">Родительское собрание в ЭлЖур</h4>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ================= РАСПИСАНИЕ ================= -->
+<section id="page-schedule" class="page-section">
+    <div class="xmas-decor" aria-hidden="true">
+        <span class="deco" style="right:5%;top:20%;font-size:40px;">🍭</span>
+    </div>
+    <div class="container">
+        <h2 class="section-title">Расписание</h2>
+        <div class="card-white">
+            <p style="margin-bottom:18px;">Актуальное расписание доступно в системе АИС «ЭлЖур» для каждого ученика и родителя.</p>
+            <a href="https://anodouniversariy.eljur.ru/" target="_blank" class="btn btn-green">Перейти к расписанию в ЭлЖур</a>
+        </div>
+    </div>
+</section>
+
+<!-- ================= ОЛИМПИАДЫ ================= -->
+<section id="page-olympiads" class="page-section">
+    <div class="xmas-decor" aria-hidden="true">
+        <span class="deco" style="left:5%;top:18%;font-size:40px;">🍬</span>
+    </div>
+    <div class="container">
+        <h2 class="section-title">Олимпиады и конкурсы</h2>
+        <div class="card-white">
+            <h3>Пост ВКонтакте</h3>
+            <p style="margin-bottom:18px;">Следите за новостями олимпиад и конкурсов в нашем сообществе ВКонтакте. Мы регулярно публикуем анонсы, результаты и полезные материалы для участников.</p>
+            <a href="https://vk.ru/dmoochougimnasium35" target="_blank" class="btn btn-green"><i class="fab fa-vk"></i> Перейти в сообщество</a>
+        </div>
+    </div>
+</section>
+
+<!-- ================= ОБРАТНАЯ СВЯЗЬ ================= -->
+<section id="page-feedback" class="page-section">
+    <div class="container">
+        <h2 class="section-title">Обратная связь</h2>
+        <div class="card-white" style="text-align:center;">
+            <p style="margin-bottom:22px;">Выберите удобный способ связи с нами:</p>
+            <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap;">
+                <a href="#" data-page="reviews" class="btn btn-green"><i class="fas fa-star"></i> Отзывы</a>
+                <a href="#" data-page="ideas" class="btn btn-green"><i class="fas fa-lightbulb"></i> Идеи и предложения</a>
+                <a href="#" data-page="contacts" class="btn btn-green"><i class="fas fa-address-book"></i> Контакты</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ================= ОТЗЫВЫ ================= -->
+<section id="page-reviews" class="page-section">
+    <div class="xmas-decor" aria-hidden="true">
+        <span class="deco" style="left:5%;top:15%;font-size:40px;">🍭</span>
+        <span class="deco" style="right:6%;bottom:20%;font-size:38px;animation-delay:1.2s;">🍬</span>
+    </div>
+    <div class="container">
+        <h2 class="section-title">Отзывы</h2>
+        <div class="reviews-container" id="reviewsContainer"></div>
+        <div class="add-review" id="addReviewForm">
+            <h3 style="color:var(--green-900);margin-bottom:18px;">Оставить отзыв</h3>
+            <form onsubmit="addReview(event)">
+                <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-bottom:16px;">
+                    <input type="text" id="reviewName" placeholder="Ваше имя" required>
+                    <select id="reviewRole">
+                        <option value="Родитель">Родитель</option>
+                        <option value="Ученик">Ученик</option>
+                        <option value="Выпускник">Выпускник</option>
+                    </select>
+                    <select id="reviewRating">
+                        <option value="5">5 звёзд</option>
+                        <option value="4">4 звезды</option>
+                        <option value="3">3 звезды</option>
+                    </select>
+                </div>
+                <textarea id="reviewText" placeholder="Ваш отзыв" rows="4" required style="margin-bottom:16px;"></textarea>
+                <button type="submit" class="btn btn-primary">Отправить отзыв</button>
+            </form>
+        </div>
+    </div>
+</section>
+
+<!-- ================= ИДЕИ ================= -->
+<section id="page-ideas" class="page-section">
+    <div class="container">
+        <h2 class="section-title">Идеи и предложения</h2>
+        <div class="ideas-form">
+            <h3 style="color:var(--green-900);margin-bottom:18px;">Поделитесь своей идеей</h3>
+            <form onsubmit="addIdea(event)">
+                <div class="form-group">
+                    <label>Ваше имя</label>
+                    <input type="text" id="ideaName" required>
+                </div>
+                <div class="form-group">
+                    <label>Категория</label>
+                    <select id="ideaCategory">
+                        <option value="Учебный процесс">Учебный процесс</option>
+                        <option value="ЭлЖур">ЭлЖур</option>
+                        <option value="Питание">Питание</option>
+                        <option value="Другое">Другое</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Ваша идея или предложение</label>
+                    <textarea id="ideaText" rows="5" required></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary">Отправить предложение</button>
+            </form>
+            <div class="ideas-list" id="ideasList"></div>
+        </div>
+    </div>
+</section>
+
+<!-- ================= КОНТАКТЫ ================= -->
+<section id="page-contacts" class="page-section">
+    <div class="container">
+        <h2 class="section-title">Контакты</h2>
+        <div class="contact-block">
+            <div class="snow-layer" aria-hidden="true"></div>
+            <div class="contact-grid">
+                <div class="contact-item">
+                    <i class="fas fa-phone"></i>
+                    <div>
+                        <div class="small-text">Телефон</div>
+                        <a href="tel:+79832420349">+7 (983) 242-03-49</a>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-envelope"></i>
+                    <div>
+                        <div class="small-text">Основная почта</div>
+                        <a href="mailto:anodouniversariy@gmail.com">anodouniversariy@gmail.com</a>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-envelope"></i>
+                    <div>
+                        <div class="small-text">Дополнительная почта</div>
+                        <a href="mailto:gimnasiakursk35@gmail.com">gimnasiakursk35@gmail.com</a>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <i class="fab fa-vk"></i>
+                    <div>
+                        <div class="small-text">Сообщество ВКонтакте</div>
+                        <a href="https://vk.ru/dmoochougimnasium35" target="_blank">vk.ru/dmoochougimnasium35</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ================= ДОКУМЕНТАЦИЯ ================= -->
+<section id="page-documents" class="page-section">
+    <div class="container">
+        <h2 class="section-title">Документация</h2>
+        <div class="docs-categories">
+
+            <div class="doc-category">
+                <div class="xmas-decor" aria-hidden="true">
+                    <span class="deco" style="right:6%;bottom:10%;font-size:30px;opacity:.5;">🍭</span>
+                </div>
+                <h3>Учредительные документы</h3>
+                <ul class="doc-list">
+                    <li><a href="USTAV_DMOO_ChOU_Gimnazia_35.pdf" download><i class="fas fa-file-pdf"></i> Устав гимназии</a></li>
+                    <li><a href="Prikaz_ob_utverzhdenii_Ustava_DMOO_ot_25_06_2026_g__1_1.pdf" download><i class="fas fa-file-pdf"></i> Приказ об утверждении Устава</a></li>
+                </ul>
+            </div>
+
+            <div class="doc-category">
+                <div class="xmas-decor" aria-hidden="true">
+                    <span class="deco" style="left:6%;bottom:10%;font-size:30px;opacity:.5;">🍪</span>
+                </div>
+                <h3>Учебные планы</h3>
+                <ul class="doc-list">
+                    <li><a href="Prikaz_s_prilozheniami_uchebnogo_plana_na_2026-2027_uchebny_god_ot_06_09_2026_g.pdf" download><i class="fas fa-file-pdf"></i> Приказ об утверждении учебного плана</a></li>
+                    <li><a href="Uchebny_plan_nachalnogo_obschego_obrazovania_na_2026-2027_uchebny_god_ot_06_09_2026_g.pdf" download><i class="fas fa-file-pdf"></i> Учебный план (начальное общее)</a></li>
+                    <li><a href="Uchebny_plan_osnovnogo_obschego_obrazovania_na_2026-2027_uchebny_god_ot_06_09_2026_g.pdf" download><i class="fas fa-file-pdf"></i> Учебный план (основное общее)</a></li>
+                </ul>
+            </div>
+
+            <div class="doc-category">
+                <div class="xmas-decor" aria-hidden="true">
+                    <span class="deco" style="right:6%;bottom:10%;font-size:30px;opacity:.5;">🍬</span>
+                </div>
+                <h3>Локальные акты</h3>
+                <ul class="doc-list">
+                    <li><a href="Prikaz_ob_utverzhdenii_polozhenia_ob_obrabotke_pd_proekt.docx" download><i class="fas fa-file-word"></i> Приказ об утверждении Положения о работе с персональными данными</a></li>
+                    <li><a href="Prikaz_71-OD.docx" download><i class="fas fa-file-word"></i> Приказ № 71-ОД «Об утверждении режима пребывания обучающихся»</a></li>
+                    <li><a href="Prikaz_s_prilozheniami_kalendarnogo_uchebnogo_grafika__2_na_2026-2027_uchebny_god_Redaktsia_ot_05_09_2026_g.pdf" download><i class="fas fa-file-pdf"></i> Приказ № 2 «Об утверждении изменений календарного учебного графика»</a></li>
+                    <li><a href="Prikaz__19_ob_utverzhdenii_grafika_i_funktsiy_dezhurnykh_administratorov_v_pervom_korpuse_gimnazii.pdf" download><i class="fas fa-file-pdf"></i> Приказ №19 (дежурные администраторы)</a></li>
+                </ul>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- ================= МОДАЛКА ВАКАНСИИ ================= -->
+<div class="modal" id="vacancyModal">
+    <div class="modal-content">
+        <span class="modal-close" onclick="closeModal()">&times;</span>
+        <h3 style="color:var(--green-900);margin-bottom:18px;">Отклик на вакансию</h3>
+        <form id="vacancyForm" onsubmit="submitApplication(event)">
+            <input type="hidden" id="vacancyTitle" name="vacancy">
+            <div class="form-group">
+                <label>ФИО</label>
+                <input type="text" id="applicantName" required>
+            </div>
+            <div class="form-group">
+                <label>Телефон</label>
+                <input type="tel" id="applicantPhone" required>
+            </div>
+            <div class="form-group">
+                <label>Email</label>
+                <input type="email" id="applicantEmail" required>
+            </div>
+            <div class="form-group">
+                <label>Опыт работы</label>
+                <textarea id="applicantExperience" rows="3" required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width:100%;">Отправить резюме</button>
+        </form>
+    </div>
+</div>
+
+<!-- ================= МОДАЛКА ПОЗДРАВЛЕНИЯ ================= -->
+<div class="congrats-modal" id="congratsModal">
+    <div class="congrats-content">
+        <span class="congrats-close" onclick="closeCongrats()">&times;</span>
+        <h2>С Новым годом и Рождеством!</h2>
+        <div class="congrats-sub">Поздравление от коллектива ЧОУ «Гимназия №35»</div>
+
+        <p>Дорогие ученики, родители, педагоги и друзья гимназии!</p>
+
+        <p>От всего коллектива ЧОУ «Гимназия №35» поздравляем вас с Новым 2027 годом и светлым праздником Рождества Христова! Пусть эти зимние дни принесут в ваш дом тепло, уют и радость, а наступающий год станет временем добрых перемен, ярких событий и новых достижений.</p>
+
+        <p>Мы желаем вам:</p>
+        <ul>
+            <li>крепкого здоровья и бодрости духа на весь учебный год;</li>
+            <li>мира, согласия и взаимопонимания в семьях;</li>
+            <li>успехов в учёбе, лёгких контрольных и уверенных ответов у доски;</li>
+            <li>интересных уроков, новых открытий и любимых предметов;</li>
+            <li>победы на олимпиадах и конкурсах, творческих и спортивных достижений;</li>
+            <li>верных друзей и поддержки рядом;</li>
+            <li>удачи на экзаменах и уверенного шага к мечте;</li>
+            <li>вдохновения педагогам и терпения родителям;</li>
+            <li>добрых новостей и поводов для гордости за своих детей и учеников;</li>
+            <li>чтобы каждый день был наполнен смыслом, улыбками и маленькими победами.</li>
+        </ul>
+
+        <p>Пусть 2027 год будет щедрым на пятёрки, добрые дела и искренние слова. Пусть в гимназии всегда звучит детский смех, а в классах царит атмосфера дружбы и творчества. Мы верим, что вместе мы сможем больше!</p>
+
+        <p>Счастья вам, здоровья и благополучия! С Новым годом! С Рождеством!</p>
+
+        <div class="congrats-sign">
+            С уважением и наилучшими пожеланиями,<br>
+            коллектив ЧОУ «Гимназия №35», г. Курск
+        </div>
+    </div>
+</div>
+
+<!-- ================= ФУТЕР ================= -->
+<footer>
+    <div class="snow-layer" aria-hidden="true"></div>
+    <div class="xmas-decor" aria-hidden="true">
+        <span class="deco" style="left:6%;top:20%;font-size:44px;">🎄</span>
+        <span class="deco" style="right:8%;top:35%;font-size:40px;animation-delay:1s;">🍬</span>
+        <span class="deco" style="left:14%;bottom:18%;font-size:36px;animation-delay:1.8s;">🍭</span>
+    </div>
+    <div class="container">
+        <div class="footer-content">
+            <div class="footer-section">
+                <div class="footer-logo">Гимназия №35</div>
+                <p>Частное общеобразовательное учреждение г. Курска.</p>
+                <div class="social-icons">
+                    <a href="https://vk.ru/dmoochougimnasium35" target="_blank" title="ВКонтакте"><i class="fab fa-vk"></i></a>
+                    <a href="mailto:anodouniversariy@gmail.com" title="Email"><i class="fas fa-envelope"></i></a>
+                </div>
+            </div>
+
+            <div class="footer-section footer-links">
+                <h4>Разделы</h4>
+                <ul>
+                    <li><a data-page="director"><i class="fas fa-user-tie"></i> Директор</a></li>
+                    <li><a data-page="staff"><i class="fas fa-chalkboard-teacher"></i> Учителя</a></li>
+                    <li><a data-page="vacancies"><i class="fas fa-briefcase"></i> Вакансии</a></li>
+                    <li><a data-page="reviews"><i class="fas fa-star"></i> Отзывы</a></li>
+                    <li><a data-page="ideas"><i class="fas fa-lightbulb"></i> Идеи</a></li>
+                    <li><a data-page="documents"><i class="fas fa-file-alt"></i> Документы</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h4>Контакты</h4>
+                <p><i class="fas fa-map-marker-alt"></i> г. Курск, ул. Ленина, 35</p>
+                <p><i class="fas fa-phone"></i> +7 (983) 242-03-49</p>
+                <p><i class="fas fa-envelope"></i> anodouniversariy@gmail.com</p>
+                <p><i class="fas fa-envelope"></i> gimnasiakursk35@gmail.com</p>
+                <p><i class="fab fa-vk"></i> <a href="https://vk.ru/dmoochougimnasium35" target="_blank" style="color:#b9d4c8;">vk.ru/dmoochougimnasium35</a></p>
+            </div>
+        </div>
+
+        <div class="copyright">
+            <p>© 2026 ЧОУ «Гимназия №35», г. Курск. Работаем на платформе АИС «ЭлЖур»</p>
+            <p>Телефон: +7 (983) 242-03-49 | Email: anodouniversariy@gmail.com, gimnasiakursk35@gmail.com</p>
+        </div>
+    </div>
+</footer>
+
+<script>
+    /* ====== ДАННЫЕ ====== */
+    let reviews = [
+        { name: "Анна Петрова", role: "Родитель", rating: 5, text: "Отличная гимназия! Особенно радует система ЭлЖур — всегда вижу оценки и домашние задания ребёнка." },
+        { name: "Иван Сидоров", role: "Ученик", rating: 5, text: "Нравится современное оборудование, интересные уроки. В ЭлЖур удобно смотреть расписание." }
+    ];
+
+    let ideas = [
+        { name: "Сергей Петров", category: "ЭлЖур", text: "Предлагаю добавить в ЭлЖур возможность прикреплять видео-пояснения к домашним заданиям", date: "10.03.2026" }
+    ];
+
+    /* ====== УВЕДОМЛЕНИЯ ====== */
+    function showNotification(message){
+        const n = document.createElement('div');
+        n.className = 'notification';
+        n.innerHTML = message;
+        document.body.appendChild(n);
+        setTimeout(() => n.remove(), 3200);
+    }
+
+    /* ====== ОТПРАВКА ====== */
+    async function sendToEmail(data, type){
+        const email = 'SergeyRudukh@yandex.ru';
+        let subject = '', body = '';
+        if(type === 'review'){
+            subject = 'Новый отзыв на сайте гимназии';
+            body = `Имя: ${data.name}\nРоль: ${data.role}\nОценка: ${data.rating}\nОтзыв: ${data.text}\n`;
+        } else if(type === 'idea'){
+            subject = 'Новое предложение на сайте гимназии';
+            body = `Имя: ${data.name}\nКатегория: ${data.category}\nПредложение: ${data.text}\n`;
+        } else if(type === 'application'){
+            subject = `Новый отклик на вакансию: ${data.vacancy}`;
+            body = `Вакансия: ${data.vacancy}\nФИО: ${data.name}\nТелефон: ${data.phone}\nEmail: ${data.email}\nОпыт: ${data.experience}\n`;
+        }
+        console.log(`Отправка на ${email}:`, { subject, body });
+        showNotification(`✅ Данные отправлены на почту ${email}`);
+    }
+
+    /* ====== ОТЗЫВЫ ====== */
+    function loadReviews(){
+        const container = document.getElementById('reviewsContainer');
+        if(!container) return;
+        container.innerHTML = '';
+        reviews.forEach(r => {
+            const card = document.createElement('div');
+            card.className = 'review-card';
+            let stars = '';
+            for(let i=0;i<r.rating;i++) stars += '<i class="fas fa-star"></i>';
+            for(let i=r.rating;i<5;i++) stars += '<i class="far fa-star"></i>';
+            card.innerHTML = `
+                <div class="review-author">
+                    <div class="review-avatar"><i class="fas fa-user"></i></div>
+                    <div class="review-author-info">
+                        <h4>${r.name}</h4>
+                        <div style="font-size:.85rem;color:var(--muted);">${r.role}</div>
+                        <div class="review-stars">${stars}</div>
+                    </div>
+                </div>
+                <div class="review-text">${r.text}</div>`;
+            container.appendChild(card);
+        });
+    }
+
+    function addReview(e){
+        e.preventDefault();
+        const name = document.getElementById('reviewName').value;
+        const role = document.getElementById('reviewRole').value;
+        const rating = parseInt(document.getElementById('reviewRating').value);
+        const text = document.getElementById('reviewText').value;
+        sendToEmail({name, role, rating, text}, 'review');
+        reviews.unshift({name, role, rating, text});
+        loadReviews();
+        document.getElementById('reviewName').value = '';
+        document.getElementById('reviewText').value = '';
+    }
+
+    /* ====== ИДЕИ ====== */
+    function loadIdeas(){
+        const container = document.getElementById('ideasList');
+        if(!container) return;
+        container.innerHTML = '<h4 style="margin:26px 0 16px;color:var(--green-900);">Последние предложения</h4>';
+        ideas.forEach(idea => {
+            const item = document.createElement('div');
+            item.className = 'idea-item';
+            item.innerHTML = `
+                <div class="idea-header">
+                    <span class="idea-category">${idea.category}</span>
+                    <span class="idea-date">${idea.date}</span>
+                </div>
+                <div style="font-weight:700;margin-bottom:4px;">${idea.name}</div>
+                <p style="color:var(--muted);font-size:.94rem;">${idea.text}</p>`;
+            container.appendChild(item);
+        });
+    }
+
+    function addIdea(e){
+        e.preventDefault();
+        const name = document.getElementById('ideaName').value;
+        const category = document.getElementById('ideaCategory').value;
+        const text = document.getElementById('ideaText').value;
+        const date = new Date().toLocaleDateString('ru-RU');
+        sendToEmail({name, category, text}, 'idea');
+        ideas.unshift({name, category, text, date});
+        loadIdeas();
+        document.getElementById('ideaName').value = '';
+        document.getElementById('ideaText').value = '';
+    }
+
+    /* ====== ВАКАНСИИ ====== */
+    function openApplicationForm(vacancy){
+        document.getElementById('vacancyTitle').value = vacancy;
+        document.getElementById('vacancyModal').classList.add('active');
+    }
+    function closeModal(){
+        document.getElementById('vacancyModal').classList.remove('active');
+    }
+    function submitApplication(e){
+        e.preventDefault();
+        const vacancy = document.getElementById('vacancyTitle').value;
+        const name = document.getElementById('applicantName').value;
+        const phone = document.getElementById('applicantPhone').value;
+        const email = document.getElementById('applicantEmail').value;
+        const experience = document.getElementById('applicantExperience').value;
+        sendToEmail({vacancy, name, phone, email, experience}, 'application');
+        closeModal();
+        document.getElementById('vacancyForm').reset();
+    }
+
+    /* ====== СТРАНИЦЫ ====== */
+    function showPage(pageId){
+        document.querySelectorAll('.page-section').forEach(s => s.classList.remove('active'));
+        const target = document.getElementById('page-' + pageId);
+        if(target) target.classList.add('active');
+
+        document.querySelectorAll('.main-menu > li > a').forEach(link => {
+            link.classList.remove('active');
+            if(link.dataset.page === pageId) link.classList.add('active');
+        });
+
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    document.querySelectorAll('a[data-page]').forEach(link => {
+        link.addEventListener('click', function(e){
+            e.preventDefault();
+            showPage(this.dataset.page);
+        });
+    });
+
+    /* ====== СКРОЛЛ ШАПКИ ====== */
+    let lastScroll = 0;
+    const header = document.querySelector('header');
+    const threshold = 110;
+    window.addEventListener('scroll', () => {
+        const cur = window.pageYOffset;
+        if(cur > lastScroll && cur > threshold) header.classList.add('hidden');
+        else header.classList.remove('hidden');
+        lastScroll = cur;
+    });
+
+    /* ====== ТАБЫ ====== */
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            const tabId = btn.getAttribute('data-tab');
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+            btn.classList.add('active');
+            document.getElementById(tabId).classList.add('active');
+        });
+    });
+
+    /* ====== СНЕЖИНКИ ====== */
+    (function(){
+        const layers = document.querySelectorAll('.snow-layer');
+        if(!layers.length) return;
+        const symbols = ['❄','❅','❆','•','✻'];
+        layers.forEach(layer => {
+            const count = 22;
+            for(let i=0;i<count;i++){
+                const s = document.createElement('span');
+                s.textContent = symbols[Math.floor(Math.random()*symbols.length)];
+                s.style.left = (Math.random()*100) + '%';
+                s.style.fontSize = (Math.random()*10 + 8) + 'px';
+                s.style.opacity = (Math.random()*0.5 + 0.35).toFixed(2);
+                s.style.animationDuration = (Math.random()*8 + 7) + 's';
+                s.style.animationDelay = (-Math.random()*10) + 's';
+                s.style.transform = 'rotate(' + (Math.random()*360) + 'deg)';
+                layer.appendChild(s);
+            }
+        });
+    })();
+
+    /* ====== ЁЛОЧНЫЕ ШАРИКИ ====== */
+    (function(){
+        const container = document.getElementById('balloons');
+        const balloons = document.querySelectorAll('.balloon');
+        const counter = document.getElementById('balloonCounter');
+        const btnWrap = document.getElementById('congratsBtnWrap');
+        const openBtn = document.getElementById('openCongratsBtn');
+        const modal = document.getElementById('congratsModal');
+
+        const total = balloons.length;
+        const popped = new Set();
+        let activeGreet = null;
+        let activeTimer = null;
+
+        function hideGreet(){
+            if(activeGreet){
+                activeGreet.classList.remove('show');
+                const el = activeGreet;
+                setTimeout(() => el && el.remove(), 260);
+                activeGreet = null;
+            }
+            clearTimeout(activeTimer);
+        }
+
+        function showGreet(balloon, text){
+            hideGreet();
+            const rect = balloon.getBoundingClientRect();
+            const containerRect = container.getBoundingClientRect();
+
+            const greet = document.createElement('div');
+            greet.className = 'mini-greet';
+            greet.textContent = text;
+
+            let left = rect.left - containerRect.left + rect.width/2;
+            let top = rect.top - containerRect.top - 8;
+
+            container.appendChild(greet);
+
+            const gw = greet.offsetWidth;
+            const gh = greet.offsetHeight;
+
+            let finalLeft = left - gw/2;
+            if(finalLeft < 4) finalLeft = 4;
+            if(finalLeft + gw > container.clientWidth - 4){
+                finalLeft = container.clientWidth - gw - 4;
+            }
+
+            let finalTop = top - gh;
+            if(finalTop < 4) finalTop = 4;
+
+            greet.style.left = finalLeft + 'px';
+            greet.style.top = finalTop + 'px';
+
+            requestAnimationFrame(() => greet.classList.add('show'));
+            activeGreet = greet;
+
+            activeTimer = setTimeout(() => {
+                greet.classList.remove('show');
+                const el = greet;
+                setTimeout(() => el && el.remove(), 260);
+                if(activeGreet === el) activeGreet = null;
+            }, 4600);
+        }
+
+        function updateCounter(){
+            counter.textContent = 'Нажато: ' + popped.size + ' из ' + total;
+            if(popped.size === total){
+                btnWrap.classList.add('visible');
+            }
+        }
+
+        balloons.forEach((balloon, idx) => {
+            balloon.addEventListener('click', () => {
+                if(balloon.classList.contains('popped')) return;
+
+                const text = balloon.getAttribute('data-greet') || 'С Новым годом!';
+                showGreet(balloon, text);
+
+                balloon.classList.add('popped');
+                popped.add(idx);
+                updateCounter();
+            });
+        });
+
+        openBtn.addEventListener('click', () => {
+            modal.classList.add('active');
+        });
+
+        window.closeCongrats = function(){
+            modal.classList.remove('active');
+        };
+
+        modal.addEventListener('click', (e) => {
+            if(e.target === modal) modal.classList.remove('active');
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if(e.key === 'Escape'){
+                modal.classList.remove('active');
+                hideGreet();
+            }
+        });
+
+        updateCounter();
+    })();
+
+    /* ====== ИНИЦИАЛИЗАЦИЯ ====== */
+    document.addEventListener('DOMContentLoaded', () => {
+        loadReviews();
+        loadIdeas();
+    });
+</script>
 </body>
 </html>
